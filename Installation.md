@@ -136,6 +136,16 @@ Afterwards, to clean the source directory:
 
 Note that this puts the source into pristine state again, like after a fresh checkout, so that you can run `make` from a clean slate again. Also, all build artifacts will be gone, and hence you won't be able to run `make install` or `make uninstall` any more. So you want to do this only *after* you've finished the installation process.
 
+### Using MacPorts
+
+When compiling on the Mac, the [build instructions](https://github.com/agraef/purr-data/blob/master/README.md#osx-64-bit-using-homebrew) tell you to install dependencies from [Homebrew](https://brew.sh/), but you can also compile using [MacPorts](https://www.macports.org/). This requires a few [changes](https://bitbucket.org/agraef/purr-data/commits/0af5e09226204707f3a95bf07e951c3106433ae5) in the embed-MacOSX-dependencies.sh script, however. If you go that route, you can just use my [macports-build](https://bitbucket.org/agraef/purr-data/branch/macports-build) branch on Bitbucket in lieu of the main repository. You can grab that branch as follows:
+
+~~~
+git clone --branch=macports-build https://agraef@bitbucket.org/agraef/purr-data.git
+~~~
+
+Then make sure that you have the requisite [Mac dependencies]((https://github.com/agraef/purr-data/blob/master/README.md#osx-64-bit-using-homebrew) installed from MacPorts and compile as explained above.
+
 ### Purr Data "Light"
 
 There are some ways to speed up the build, please check the Makefile for details. In particular, try running:
