@@ -1,0 +1,190 @@
+# Installation
+
+The easiest way to get up and running is to use one of the available binary packages, see below. But it is also possible to compile Purr Data [from source](#installing-from-source) if needed.
+
+## macOS and Windows
+
+Mac and Windows packages are available from the Github [releases page](https://github.com/agraef/purr-data/releases).
+
+- **Current macOS / OSX versions** (10.11 or later): Download the [pd-l2ork-2.9.0-osx_10.11-x86_64-dmg.zip](https://github.com/agraef/purr-data/releases/download/2.9.0/pd-l2ork-2.9.0-osx_10.11-x86_64-dmg.zip) package. Double-clicking unzips the package, giving you an OSX disk image (.dmg) file. Double-click the dmg file and install the application into your Applications folder as usual. **NOTE:** For **older macOS / OSX versions** (10.8 and later), use the [pd-l2ork-2.9.0-osx_10.8-x86_64-dmg.zip](https://github.com/agraef/purr-data/releases/download/2.9.0/pd-l2ork-2.9.0-osx_10.8-x86_64-dmg.zip) package instead.
+
+- **Windows** (XP, Vista, 7, 8, 10): Download the [pd-l2ork-2.9.0-windows-i386.zip](https://github.com/agraef/purr-data/releases/download/2.9.0/pd-l2ork-2.9.0-windows-i386.zip) file, double-click to unpack it and run the installer executable inside. Please note that this is a 32 bit package, but it will work fine on the latest (64 bit) flavors of Windows.
+
+Note that depending on your OS you may have to go through the necessary incantations to allow the OS to install and run an unsigned application. On **macOS**, when running the application for the first time, launch the program by right-clicking it in the Application folder, choosing "Open", and then confirm that you want to run the application. On **Windows**, you have to confirm that you want the installer to modify your system.
+
+## Linux
+
+The Johannes Gutenberg University (JGU) at Mainz/Germany maintains a collection of package repositories hosted by SuSE's [Open Build Service](https://build.opensuse.org/). For want of a catchier name, these are also called the "JGU Packages" and are available for Arch Linux and most recent Debian and Ubuntu releases. You can find them here:
+
+- [JGU Repositories for Arch](https://build.opensuse.org/project/show/home:aggraef:arch)
+
+- [JGU Repositories for Debian/Raspbian/Ubuntu](https://build.opensuse.org/project/show/home:aggraef)
+
+Use these if you can, because:
+
+- "Classic" Pd-l2ork and Purr Data can be installed alongside each other.
+
+- The packages are available through proper package repositories and thus can be installed and updated automatically through your distribution's standard package manager. Required dependencies will also be installed automatically. Dependencies are provided in the JGU repositories if they are not in the distribution's own standard package repositories.
+
+- The packages are updated more frequently (also between releases) from the current git sources whenever there are important new features or bugfixes.
+
+- Additional programming extensions for the [Faust](http://faust.grame.fr/) and [Pure](https://agraef.github.io/pure-lang/) programming languages are available (albeit in separate repositories, please check the [Pure](https://agraef.github.io/pure-lang/) website for details).
+
+**CAVEAT:** There are some Linux packages on the Github [releases page](https://github.com/agraef/purr-data/releases) as well, but these are for older Linux versions and can only be installed manually. These can sometimes be useful for older Linux versions which aren't supported by the JGU package repositories. However, you should **only** install these if you know what you are doing and your system exactly matches the Debian/Ubuntu versions indicated by the package version. Thus, e.g., pd-l2ork-2.9.0-ubuntu_16.04-x86_64.zip must *not* be installed on anything else but Ubuntu 16.04, it will most likely **not** work on other Ubuntu versions!
+
+### Installing From the JGU Repositories
+
+Follow these instructions for Arch/Debian/Raspbian/Ubuntu (we only list the most recent stable releases here, but you can change the version numbers accordingly if you're still running an older version):
+
+#### Arch
+
+The following goes into /etc/pacman.conf:
+
+~~~
+[home_aggraef_arch_Arch]
+SigLevel = Never
+Server = https://download.opensuse.org/repositories/home:/aggraef:/arch/Arch/$arch
+~~~
+
+Then just run:
+
+~~~
+pacman -Syu
+pacman -S purr-data
+~~~
+
+To also install "classic" Pd-l2ork (this will pull in some additional dependencies):
+
+~~~
+pacman -S pd-l2ork
+~~~
+
+(All of this needs to be done as root, using either `sudo` or `su`.)
+
+If needed, you can also download binary packages directly at https://download.opensuse.org/repositories/home:/aggraef:/arch/Arch/x86_64/ and install them manually.
+
+#### Debian
+
+You probably want to import the repository key first, so that the packages can be updated automatically (this only needs to be done once):
+
+~~~
+wget -nv https://download.opensuse.org/repositories/home:aggraef/Debian_10/Release.key
+apt-key add Release.key
+apt-get update
+~~~
+
+Then add the repository to your apt configuration as follows:
+
+~~~
+echo 'deb http://download.opensuse.org/repositories/home:/aggraef/Debian_10/ /' > /etc/apt/sources.list.d/home:aggraef.list
+apt-get update
+~~~
+
+Finally install the package:
+
+~~~
+apt-get install purr-data
+~~~
+
+To also install "classic" Pd-l2ork (this will pull in some additional dependencies):
+
+~~~
+apt-get install pd-l2ork
+~~~
+
+(All of this needs to be done as root, using either `sudo` or `su`.)
+
+If needed, you can also download binary packages directly at https://download.opensuse.org/repositories/home:/aggraef/Debian_10/amd64/ and install them manually.
+
+**NOTE:** Raspbian and Ubuntu work exactly the same. Just replace "Debian" in the above instructions with "Raspbian", or "Debian_10" with "xUbuntu_18.04" (say). At the time of this writing, the following repositories are available:
+
+- Debian_9.0, Debian_10, Debian_Testing, Debian_Unstable
+
+- Raspbian_9.0, Raspbian_10
+
+- xUbuntu_16.04, xUbuntu_18.04, xUbuntu_19.04 (note the "x" in front of the release name)
+
+**NOTE:** For the direct download links, depending on your cpu you may also have to replace "x86_64" with "x86" on Arch, "amd64" with "i386" on Debian/Ubuntu, or "amd64" with "armhf" for Raspbian. When in doubt, click on one of the packages at the OBS website, click on the Download link on that page, and then select your Linux distribution and follow the instructions from there.
+
+## Installing From Source
+
+**NOTE:** Purr Data is a complicated package with many parts and many dependencies. Depending on the operating system that you use, getting all the dependencies installed can be a laborious process, and the compilation itself can take quite a while, even on modern hardware. That said, compiling Purr Data is a lot less scary than it used to be.
+
+To build Purr Data from source, you'll have to clone the [git repository](https://github.com/agraef/purr-data) as follows:
+
+    git clone https://github.com/agraef/purr-data
+
+Or, if you prefer to build straight from Wilke's upstream repository:
+
+    git clone https://git.purrdata.net/jwilkes/purr-data.git
+
+Make sure that you have all the requisite dependencies installed ([Linux](https://github.com/agraef/purr-data/blob/master/README.md#linux), [Mac](https://github.com/agraef/purr-data/blob/master/README.md#osx-64-bit-using-homebrew), [Windows](https://github.com/agraef/purr-data/blob/master/README.md#windows-32-bit-using-msys2)), then run `make` in the toplevel source directory:
+
+    make
+
+On Debian/Ubuntu, Mac and Windows this should leave the ready-made package in the toplevel source directory. Install this as usual. On other Linux systems you can run the following command instead (this also works on Debian/Ubuntu, if you prefer this method or if you don't have the Debian packaging tools installed):
+
+    sudo make install
+
+After a `make install`, you can uninstall the software again as follows:
+
+    sudo make uninstall
+
+Afterwards, to clean the source directory:
+
+    make realclean
+
+Note that this puts the source into pristine state again, like after a fresh checkout, so that you can run `make` from a clean slate again. Also, all build artifacts will be gone, and hence you won't be able to run `make install` or `make uninstall` any more. So you want to do this only *after* you've finished the installation process.
+
+### Purr Data "Light"
+
+There are some ways to speed up the build, please check the Makefile for details. In particular, try running:
+
+    make light
+
+This will build a minimal, no-frills, vanilla-like Purr Data system with just the essential externals included. This build finishes *much* faster. It will also lack the everything-and-the-kitchen-sink collection of externals which a Purr Data installation normally includes. But vanilla Pd users might actually prefer it that way.
+
+## First Steps
+
+Having installed Purr Data, it's time to kick the tires. You can learn more about Purr Data and how to use it in our [Meet The Cat][] tutorial. Or just run the application and launch the help browser (Ctrl+B on Linux and Windows, Cmd+B on the Mac, or choose "Help Browser" from the Help menu) to discover things and have fun!
+
+### First-Time Setup
+
+You will probably want to set up your audio and MIDI devices first. This is done in the Preferences dialog (Ctrl+P on Linux and Windows, Cmd+, on the Mac, or choose "Preferences" from the Edit or application menu). The first "Audio" tab has the audio settings, the second "MIDI" tab, you guessed it, lets you configure the MIDI settings.
+
+### macOS and Windows Users
+
+Configure your audio and MIDI inputs and outputs by choosing the devices from the dropdown lists in the dialog. Note that you can configure multiple inputs and outputs (up to four different devices on the "Audio", and up to ten different devices on the "MIDI") tab.
+
+![Audio and MIDI setup.](prefs-audio+midi.png)
+
+### Linux Users
+
+In Linux the audio and MIDI interface is a bit different. First, on the **Audio** tab you select which kind of audio interface you want to use, ALSA or JACK. Using [Jack][] is recommended, because it generally offers lower latencies, often works better with lowly onboard sound cards, and offers the possibility to route audio signals between different Jack-enabled applications. If you choose this option, you only configure the number of Jack inputs and outputs that you want. Routing the audio is then done through a Jack control application such as [QjackCtl][], which should be readily available on most Linux distributions.
+
+![Linux Jack setup.](screenie-linux-jack.png)
+
+You can also use the native ALSA audio interface, if your sound card works fine with it (no dropouts) and you don't need Jack's routing capabilities. In this case you can choose your input and output devices from the dropdown lists like on Mac and Windows.
+
+![Linux ALSA setup.](screenie-linux-alsa.png)
+
+Finally, on the **MIDI** tab leave the default ALSA option enabled, and choose the number of MIDI input and output ports that you want (1 is the default). You then still have to use a tool like [QjackCtl][] to route MIDI data from and to the "Pure Data" ALSA MIDI ports.
+
+![Linux MIDI setup.](screenie-linux-midi.png)
+
+### Using Jack MIDI with Purr Data
+
+Note that there is no built-in Jack MIDI support in Purr Data right now. However, it is possible to route data from and to Jack MIDI ports by using an **ALSA-Jack MIDI bridge**. Here's how to set that up. In QjackCtl's setup, make sure that you have selected `seq` as the MIDI driver. This exposes the ALSA sequencer ports of Purr Data (as well as any other non-Jack ALSA MIDI applications) as Jack MIDI ports, so that they can easily be connected to your Jack MIDI applications. As an alternative, you can also run [a2jmidid][] as a separate ALSA-Jack MIDI bridge. The latter method works well with both Jack1 and Jack2. Jack's built-in bridge also does the job in Jack1, but in Jack2 it doesn't list the ALSA ports by their name, so it's better to use a2jmidid in that case. When in doubt, just use a2jmidid. You can have QjackCtl autostart a2jmidid by placing the command `a2jmidid -e &` into the "Execute script after Startup" field which can be found under "Options" in QJackctl's Setup dialog. (Don't forget the trailing `&` character, otherwise QjackCtl will hang at startup!)
+
+![Linux Jack MIDI setup.](screenie-a2jmidid.png)
+
+## Submit Your Feedback
+
+That's all for now, folks. Any questions, suggestions or comments? Just drop us an email on the [DISIS Pd-l2ork mailing list](http://disis.music.vt.edu/listinfo/l2ork-dev), file an [issue](https://github.com/agraef/purr-data/issues), or drop us a [pull request](https://github.com/agraef/purr-data/pulls)!
+
+Albert Gräf <aggraef@gmail.com>
+
+[Meet The Cat]: https://agraef.github.io/purr-data-intro
+[Jack]: http://jackaudio.org/
+[a2jmidid]: http://repo.or.cz/a2jmidid.git
+[QjackCtl]: https://qjackctl.sourceforge.io/
