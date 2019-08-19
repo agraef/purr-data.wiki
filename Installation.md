@@ -223,7 +223,7 @@ You can also use the native ALSA audio interface, if your sound card works fine 
 
 ![Linux ALSA setup.](screenie-linux-alsa.png)
 
-Finally, on the **MIDI** tab leave the default ALSA option enabled, and choose the number of MIDI input and output ports that you want (1 is the default). You then still have to use a tool like [QjackCtl][] to route MIDI data from and to the "Pure Data" ALSA MIDI ports.
+Finally, on the **MIDI** tab leave the default ALSA option enabled, and choose the number of MIDI input and output ports that you want (0 is the default). You then still have to use a tool like [QjackCtl][] to route MIDI data from and to the "Pure Data" ALSA MIDI ports.
 
 ![Linux MIDI setup.](screenie-linux-midi.png)
 
