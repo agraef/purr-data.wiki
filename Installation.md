@@ -215,11 +215,11 @@ Configure your audio and MIDI inputs and outputs by choosing the devices from th
 
 ### Linux Users
 
-In Linux the audio and MIDI interface is a bit different. First, on the **Audio** tab you select which kind of audio interface you want to use, ALSA or JACK. Using [Jack][] is recommended, because it generally offers lower latencies, often works better with lowly onboard sound cards, and offers the possibility to route audio signals between different Jack-enabled applications. If you choose this option, you only configure the number of Jack inputs and outputs that you want. Routing the audio is then done through a Jack control application such as [QjackCtl][], which should be readily available on most Linux distributions.
+In Linux the audio and MIDI interface is a bit different. First, on the **Audio** tab you select which kind of audio interface you want to use, ALSA or JACK. [Jack][] is often used because it offers the possibility to route audio signals between different Jack-enabled applications, and in Pd it sometimes works better with lowly onboard sound cards. If you choose this option, you only configure the number of Jack inputs and outputs that you want. Routing the audio is then done through a Jack control application such as [QjackCtl][], which should be readily available on most Linux distributions.
 
 ![Linux Jack setup.](screenie-linux-jack.png)
 
-You can also use the native ALSA audio interface, if your sound card works fine with it (no dropouts) and you don't need Jack's routing capabilities. In this case you can choose your input and output devices from the dropdown lists like on Mac and Windows.
+You can also use the native ALSA audio interface, if your sound card works fine with it and you don't need Jack's routing capabilities. In this case you can choose your input and output devices from the dropdown lists like on Mac and Windows.
 
 ![Linux ALSA setup.](screenie-linux-alsa.png)
 
