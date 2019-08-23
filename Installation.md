@@ -16,7 +16,7 @@ Note that depending on your OS you may have to go through the necessary incantat
 
 **NOTE:** There are some Linux packages on the Github [releases page](https://github.com/agraef/purr-data/releases) as well, but these are for older Linux versions and must be installed manually. **Only** install these if your system *exactly* matches the Debian/Ubuntu version indicated by the package version, otherwise these packages *won't work*. Instead, we recommend that you use the JGU repositories whenever possible, see below.
 
-The Johannes Gutenberg University (JGU) at Mainz/Germany maintains a collection of packages hosted on SuSE's [Open Build Service](https://build.opensuse.org/) (OBS). For want of a catchier name, these are also called the **JGU packages** and are available for Arch Linux and recent Debian and Ubuntu releases. You can find them at https://build.opensuse.org/project/show/home:aggraef.
+The Johannes Gutenberg University (JGU) at Mainz/Germany maintains a collection of packages hosted on SuSE's [Open Build Service](https://build.opensuse.org/) (OBS). For want of a catchier name, these are also called the **JGU packages** and are available for Arch Linux and recent Debian and Ubuntu releases. You can find them at https://build.opensuse.org/project/show/home:aggraef. Detailed installation instructions can be found [below](#installing-from-the-jgu-repositories).
 
 Use these repositories if you can, because:
 
