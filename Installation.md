@@ -62,7 +62,7 @@ Each repository has its own URL from which you can either download packages and 
 The following goes into /etc/pacman.conf:
 
 ~~~
-[home_aggraef_arch_Arch]
+[home_aggraef_Arch]
 SigLevel = Never
 Server = https://download.opensuse.org/repositories/home:aggraef/Arch/$arch
 ~~~
