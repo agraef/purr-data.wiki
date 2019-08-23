@@ -14,13 +14,11 @@ Note that depending on your OS you may have to go through the necessary incantat
 
 ## Linux
 
-The Johannes Gutenberg University (JGU) at Mainz/Germany maintains a collection of package repositories hosted by SuSE's [Open Build Service](https://build.opensuse.org/) (OBS). For want of a catchier name, these are also called the "JGU Packages" and are available for Arch Linux and most recent Debian and Ubuntu releases. You can find them here:
+**NOTE:** There are some Linux packages on the Github [releases page](https://github.com/agraef/purr-data/releases) as well, but these are for older Linux versions and must be installed manually. **Only** install these if your system *exactly* matches the Debian/Ubuntu version indicated by the package version, otherwise these packages *won't work*. Instead, we recommend that you use the JGU repositories whenever possible, see below.
 
-- [JGU Repositories for Arch](https://build.opensuse.org/project/show/home:aggraef:arch)
+The Johannes Gutenberg University (JGU) at Mainz/Germany maintains a collection of packages hosted on SuSE's [Open Build Service](https://build.opensuse.org/) (OBS). For want of a catchier name, these are also called the **JGU packages** and are available for Arch Linux and recent Debian and Ubuntu releases. You can find them at https://build.opensuse.org/project/show/home:aggraef.
 
-- [JGU Repositories for Debian/Raspbian/Ubuntu](https://build.opensuse.org/project/show/home:aggraef)
-
-Use these if you can, because:
+Use these repositories if you can, because:
 
 - "Classic" Pd-l2ork and Purr Data can be installed alongside each other.
 
@@ -28,29 +26,36 @@ Use these if you can, because:
 
 - The packages are updated more frequently (also between releases) from the current git sources whenever there are important new features or bugfixes.
 
-- Additional programming extensions for the [Faust](http://faust.grame.fr/) and [Pure](https://agraef.github.io/pure-lang/) programming languages are available (albeit in separate repositories, please check the [Pure](https://agraef.github.io/pure-lang/) website for details).
+- Additional programming extensions for the [Faust](http://faust.grame.fr/) and [Pure](https://agraef.github.io/pure-lang/) programming languages are available (albeit in separate repositories, please check the [Pure On Arch Linux](https://github.com/agraef/pure-lang/wiki/PureOnArch) and [Pure On Debian/Ubuntu](https://github.com/agraef/pure-lang/wiki/PureOnDebian/) wiki pages of the Pure project for details).
 
 ### Installing From the JGU Repositories
 
 OBS maintains package collections for different distributions in different package repositories. At the time of this writing, we have the following repositories available:
 
-- Arch
+- [Arch][]
 
-- Debian_9.0, Debian_10, Debian_Testing, Debian_Unstable
+- [Debian_9.0][], [Debian_10][], [Debian_Testing][], [Debian_Unstable][]
 
-- Raspbian_9.0, Raspbian_10
+- [Raspbian_9.0][], [Raspbian_10][]
 
-- xUbuntu_16.04, xUbuntu_18.04, xUbuntu_19.04 (note the "x" in front of the release name)
+- [xUbuntu_16.04][], [xUbuntu_18.04][], [xUbuntu_19.04][]
+
+[Arch]: https://download.opensuse.org/repositories/home:aggraef/Arch
+[Debian_Testing]: https://download.opensuse.org/repositories/home:aggraef/Debian_Testing
+[Debian_Unstable]: https://download.opensuse.org/repositories/home:aggraef/Debian_Unstable
+[Debian_10]: https://download.opensuse.org/repositories/home:aggraef/Debian_10
+[Debian_9.0]: https://download.opensuse.org/repositories/home:aggraef/Debian_9.0
+[Raspbian_10]: https://download.opensuse.org/repositories/home:aggraef/Raspbian_10
+[Raspbian_9.0]: https://download.opensuse.org/repositories/home:aggraef/Raspbian_9.0
+[xUbuntu_19.04]: https://download.opensuse.org/repositories/home:aggraef/xUbuntu_19.04
+[xUbuntu_18.04]: https://download.opensuse.org/repositories/home:aggraef/xUbuntu_18.04
+[xUbuntu_16.04]: https://download.opensuse.org/repositories/home:aggraef/xUbuntu_16.04
 
 This encompasses Arch Linux, the most recent Debian and Ubuntu releases, and Raspbian which is the Debian derivative running on the Raspberry Pi.
 
 (Note the "x" in front of the Ubuntu release names. Apparently that's just the generic OBS name for all Ubuntu flavors. In any case, you'll have to follow that naming scheme to get to the package repositories.)
 
-Each repository has its own URL from which you can either download packages and install them manually, or add the repository to your distribution's package manager as described below. You can find them here:
-
-- https://download.opensuse.org/repositories/home:aggraef:arch/Arch (Arch)
-
-- https://download.opensuse.org/repositories/home:aggraef/ (add Debian_10, Raspbian_10, xUbuntu_18.04, etc. for the Debian/Ubuntu version that you use).
+Each repository has its own URL from which you can either download packages and install them manually, or add the repository to your distribution's package manager as explained below. You can find them at by clicking on the links above (pick your system and version).
 
 #### Arch
 
@@ -59,7 +64,7 @@ The following goes into /etc/pacman.conf:
 ~~~
 [home_aggraef_arch_Arch]
 SigLevel = Never
-Server = https://download.opensuse.org/repositories/home:aggraef:arch/Arch/$arch
+Server = https://download.opensuse.org/repositories/home:aggraef/Arch/$arch
 ~~~
 
 Then just run:
@@ -86,14 +91,14 @@ wget -nv https://download.opensuse.org/repositories/home:aggraef/Debian_10/Relea
 apt-key add Release.key
 ~~~
 
-Then add the repository to your apt sources as follows:
+Then add the repository to your apt sources as follows (taking Debian 10 as an example):
 
 ~~~
 echo 'deb http://download.opensuse.org/repositories/home:/aggraef/Debian_10/ /' > /etc/apt/sources.list.d/home:aggraef.list
 apt update
 ~~~
 
-(This creates the source in a separate file /etc/apt/sources.list.d/home:aggraef.list. You can just remove this file when you don't need the repository any more.)
+**NOTE:** This creates the source in a separate file /etc/apt/sources.list.d/home:aggraef.list. You can just remove this file when you don't need the repository any more.
 
 Finally install the package:
 
@@ -107,7 +112,7 @@ To also install "classic" Pd-l2ork (this will pull in some additional dependenci
 apt install pd-l2ork
 ~~~
 
-(All of this needs to be done as root, using either `sudo` or `su`. Use "Debian_9.0" instead if you're running Debian Stretch rather than Buster; likewise if you're running Unstable or Testing.)
+All of this needs to be done as root, using either `sudo` or `su`. Use "Debian_9.0" instead if you're running Debian Stretch rather than Buster; likewise if you're running Unstable or Testing.
 
 #### Raspbian
 
@@ -125,7 +130,7 @@ apt update
 apt install purr-data
 ~~~
 
-(Use "Raspbian_9.0" instead if you're running Raspbian Stretch rather than Buster.)
+Use "Raspbian_9.0" instead if you're running Raspbian Stretch rather than Buster.
 
 #### Ubuntu
 
@@ -143,11 +148,7 @@ apt update
 apt install purr-data
 ~~~
 
-(Replace "18.04" with the version of Ubuntu you use.)
-
-### Linux Packages on Github
-
-There are some Linux packages on the Github [releases page](https://github.com/agraef/purr-data/releases) as well, but these are for older Linux versions and can only be installed manually. These can sometimes be useful for older Linux versions which aren't supported by the JGU package repositories. However, you should **only** install these if you know what you are doing and your system exactly matches the Debian/Ubuntu version indicated by the package version. Thus, e.g., pd-l2ork-2.9.0-ubuntu_16.04-x86_64.zip must *not* be installed on anything else but Ubuntu 16.04, it will most likely **not** work on other Ubuntu versions! Also note that these packages can *not* be installed alongside classic pd-l2ork, because they use the same names for executables, library directories, and desktop files.
+Replace "18.04" with the version of Ubuntu you use.
 
 ## Installing From Source
 
