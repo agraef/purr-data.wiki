@@ -16,9 +16,11 @@ Note that depending on your OS you may have to go through the necessary incantat
 
 **NOTE:** There are some Linux packages on the Github [releases page](https://github.com/agraef/purr-data/releases) as well, but these are for older Linux versions and must be installed manually. **Only** install these if your system *exactly* matches the Debian/Ubuntu version indicated by the package version, otherwise these packages *won't work*. Instead, we recommend that you use the JGU repositories whenever possible, see below.
 
-The Johannes Gutenberg University (JGU) at Mainz/Germany maintains a collection of packages hosted on SuSE's [Open Build Service](https://build.opensuse.org/) (OBS). For want of a catchier name, these are also called the **JGU packages** and are available for Arch Linux and recent Debian and Ubuntu releases. You can find them at https://build.opensuse.org/project/show/home:aggraef. Detailed installation instructions can be found [below](#installing-from-the-jgu-repositories).
+The Johannes Gutenberg University (JGU) at Mainz/Germany maintains a collection of packages hosted on SuSE's [Open Build Service](https://build.opensuse.org/) (OBS). For want of a catchier name, these are also called the **JGU repositories**. You can find them at https://build.opensuse.org/project/show/home:aggraef.
 
-Use these repositories if you can, because:
+The JGU repositories offer the following advantages:
+
+- A wider range of different Linux systems is supported. At the time of this writing, we offer packages for Arch Linux, openSUSE (Tumbleweed and Leap), and recent Debian and Ubuntu releases.
 
 - "Classic" Pd-l2ork and Purr Data can be installed alongside each other.
 
@@ -40,6 +42,8 @@ OBS maintains package collections for different distributions in different packa
 
 - [xUbuntu_16.04][], [xUbuntu_18.04][], [xUbuntu_19.04][]
 
+- [openSUSE Leap 15.0][], [openSUSE Leap 15.1][], [openSUSE Tumbleweed][]
+
 [Arch]: https://download.opensuse.org/repositories/home:aggraef/Arch
 [Debian_Testing]: https://download.opensuse.org/repositories/home:aggraef/Debian_Testing
 [Debian_Unstable]: https://download.opensuse.org/repositories/home:aggraef/Debian_Unstable
@@ -50,12 +54,15 @@ OBS maintains package collections for different distributions in different packa
 [xUbuntu_19.04]: https://download.opensuse.org/repositories/home:aggraef/xUbuntu_19.04
 [xUbuntu_18.04]: https://download.opensuse.org/repositories/home:aggraef/xUbuntu_18.04
 [xUbuntu_16.04]: https://download.opensuse.org/repositories/home:aggraef/xUbuntu_16.04
+[openSUSE Leap 15.0]: https://download.opensuse.org/repositories/home:aggraef/openSUSE_Leap_15.0
+[openSUSE Leap 15.1]: https://download.opensuse.org/repositories/home:aggraef/openSUSE_Leap_15.1
+[openSUSE Tumbleweed]: https://download.opensuse.org/repositories/home:aggraef/openSUSE_Tumbleweed
 
-This encompasses Arch Linux, the most recent Debian and Ubuntu releases, and Raspbian which is the Debian derivative running on the Raspberry Pi.
+This encompasses Arch Linux, the most recent Debian and Ubuntu releases, Raspbian which is the Debian derivative running on the Raspberry Pi, as well as openSUSE Leap (the stable release) and Tumbleweed (the rolling release).
 
 (Note the "x" in front of the Ubuntu release names. Apparently that's just the generic OBS name for all Ubuntu flavors. In any case, you'll have to follow that naming scheme to get to the package repositories.)
 
-Each repository has its own URL from which you can either download packages and install them manually, or add the repository to your distribution's package manager as explained below. You can find them at by clicking on the links above (pick your system and version).
+Each repository has its own URL from which you can either download packages and install them manually, or add the repository to your distribution's package manager as explained below. You can find them by clicking on the links above (pick your system and version).
 
 #### Arch
 
@@ -149,6 +156,20 @@ apt install purr-data
 ~~~
 
 Replace "18.04" with the version of Ubuntu you use.
+
+#### openSUSE
+
+**NOTE:** The openSUSE builds are somewhat experimental right now. In particular, the flite external is not supported and there is no pd-l2ork package yet, because some of the required dependencies are not available in openSUSE. Also note that some of the multimedia functionality (Gem video, in particular) will require proprietary media codecs and thus won't work in stock openSUSE. You will need to add third-party repositories like [Packman](https://en.opensuse.org/Additional_package_repositories#Packman) to make these work.
+
+We take Tumbleweed as an example here, if you're running Leap then replace "Tumbleweed" with "Leap_15.1" or whatever version you use.
+
+~~~
+sudo su
+
+zypper addrepo https://download.opensuse.org/repositories/home:aggraef/openSUSE_Tumbleweed/home:aggraef.repo
+zypper refresh
+zypper install purr-data
+~~~
 
 ## Installing From Source
 
