@@ -159,7 +159,7 @@ Replace "18.04" with the version of Ubuntu you use.
 
 #### openSUSE
 
-**NOTE:** The openSUSE builds are somewhat experimental right now. In particular, the flite external is not supported and there is no pd-l2ork package yet, because some of the required dependencies are not available in openSUSE. Also note that some of the multimedia functionality (Gem video, in particular) will require proprietary media codecs and thus won't work in stock openSUSE. You will need to add third-party repositories like [Packman](https://en.opensuse.org/Additional_package_repositories#Packman) to make these work.
+**NOTE:** The openSUSE builds are somewhat experimental right now. In particular, the flite external is not supported, because the required dependencies are not available. Also note that some of the multimedia functionality (Gem video, in particular) will require proprietary media codecs and thus won't work in stock openSUSE. You will need to add third-party repositories like [Packman](https://en.opensuse.org/Additional_package_repositories#Packman) to make these work.
 
 We take Tumbleweed as an example here, if you're running Leap then replace "Tumbleweed" with "Leap_15.1" or whatever version you use.
 
