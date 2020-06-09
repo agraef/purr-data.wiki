@@ -18,6 +18,10 @@ The Johannes Gutenberg University (JGU) at Mainz/Germany maintains a collection 
 
 ### Installing From the JGU Repositories
 
+**TL;DR:** Go to the [OBS Download](https://software.opensuse.org/download/package?package=purr-data&project=home%3Aaggraef), pick your Linux system, and follow the instructions.
+
+Detailed instructions follow.
+
 OBS maintains package collections for different distributions in different package repositories. At the time of this writing, we have the following repositories available:
 
 - [Arch][]
