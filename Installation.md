@@ -133,21 +133,21 @@ Use "Raspbian_9.0" instead if you're running Raspbian Stretch rather than Buster
 
 #### Ubuntu
 
-Again, this works exactly the same as Debian, using, e.g., "xUbuntu_18.04" in lieu of "Debian_10":
+Again, this works exactly the same as Debian, using, e.g., "xUbuntu_20.04" in lieu of "Debian_10":
 
 ~~~
 sudo su
 
-wget -nv https://download.opensuse.org/repositories/home:aggraef/xUbuntu_18.04/Release.key
+wget -nv https://download.opensuse.org/repositories/home:aggraef/xUbuntu_20.04/Release.key
 apt-key add Release.key
 
-echo 'deb http://download.opensuse.org/repositories/home:/aggraef/xUbuntu_18.04/ /' > /etc/apt/sources.list.d/home:aggraef.list
+echo 'deb http://download.opensuse.org/repositories/home:/aggraef/xUbuntu_20.04/ /' > /etc/apt/sources.list.d/home:aggraef.list
 apt update
 
 apt install purr-data
 ~~~
 
-Replace "18.04" with the version of Ubuntu you use.
+Replace "20.04" with the version of Ubuntu you use.
 
 #### openSUSE
 
