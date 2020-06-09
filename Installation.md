@@ -6,29 +6,15 @@ The easiest way to get up and running is to use one of the available binary pack
 
 Mac and Windows packages are available from the Github [releases page](https://github.com/agraef/purr-data/releases).
 
-- **Current macOS / OSX versions** (10.11 or later): Download the [pd-l2ork-2.9.0-osx_10.11-x86_64-dmg.zip](https://github.com/agraef/purr-data/releases/download/2.9.0/pd-l2ork-2.9.0-osx_10.11-x86_64-dmg.zip) package. Double-clicking unzips the package, giving you an OSX disk image (.dmg) file. Double-click the dmg file and install the application into your Applications folder as usual. For **older macOS / OSX versions** (10.8 and later), use the [pd-l2ork-2.9.0-osx_10.8-x86_64-dmg.zip](https://github.com/agraef/purr-data/releases/download/2.9.0/pd-l2ork-2.9.0-osx_10.8-x86_64-dmg.zip) package instead.
+- **Current macOS / OSX versions** (10.11 or later): Download the [osx_10.11-x86_64-dmg.zip](https://github.com/agraef/purr-data/releases/download/2.11.0/osx_10.11-x86_64-dmg.zip) package. Double-clicking unzips the package, giving you an OSX disk image (.dmg) file. Double-click the dmg file and install the application into your Applications folder as usual. For **older macOS / OSX versions** (10.8 and later), use the [osx_10.8-x86_64-dmg.zip](https://github.com/agraef/purr-data/releases/download/2.11.0/osx_10.8-x86_64-dmg.zip) package instead.
 
-- **Windows** (XP, Vista, 7, 8, 10): Download the [pd-l2ork-2.9.0-windows-i386.zip](https://github.com/agraef/purr-data/releases/download/2.9.0/pd-l2ork-2.9.0-windows-i386.zip) file, double-click to unpack it and run the installer executable inside. Please note that this is a 32 bit package, but it will work fine on the latest (64 bit) flavors of Windows.
+- **Windows** (XP, Vista, 7, 8, 10): Download the [windows-i386.zip](https://github.com/agraef/purr-data/releases/download/2.11.0/windows-i386.zip) file, double-click to unpack it and run the installer executable inside. Please note that this is a 32 bit package, but it will work fine on the latest (64 bit) flavors of Windows.
 
 Note that depending on your OS you may have to go through the necessary incantations to allow the OS to install and run an unsigned application. On **macOS**, when running the application for the first time, launch the program by right-clicking it in the Application folder, choosing "Open", and then confirm that you want to run the application. On **Windows**, you have to confirm that you want the installer to modify your system.
 
 ## Linux
 
-**NOTE:** There are some Linux packages on the Github [releases page](https://github.com/agraef/purr-data/releases) as well, but these are for older Linux versions and must be installed manually. **Only** install these if your system *exactly* matches the Debian/Ubuntu version indicated by the package version, otherwise these packages *won't work*. Instead, we recommend that you use the JGU repositories whenever possible, see below.
-
 The Johannes Gutenberg University (JGU) at Mainz/Germany maintains a collection of packages hosted on SuSE's [Open Build Service](https://build.opensuse.org/) (OBS). For want of a catchier name, these are also called the **JGU repositories**. You can find them at https://build.opensuse.org/project/show/home:aggraef.
-
-The JGU repositories offer the following advantages:
-
-- A wider range of different Linux systems is supported. At the time of this writing, we offer packages for Arch Linux, openSUSE (Tumbleweed and Leap), and recent Debian and Ubuntu releases.
-
-- "Classic" Pd-l2ork and Purr Data can be installed alongside each other.
-
-- The packages are available through proper package repositories and thus can be installed and updated automatically through your distribution's standard package manager. Required dependencies will also be installed automatically. Dependencies are provided in the JGU repositories if they are not in the distribution's own standard package repositories.
-
-- The packages are updated more frequently (also between releases) from the current git sources whenever there are important new features or bugfixes.
-
-- Additional programming extensions for the [Faust](http://faust.grame.fr/) and [Pure](https://agraef.github.io/pure-lang/) programming languages are available (albeit in separate repositories, please check the [Pure On Arch Linux](https://github.com/agraef/pure-lang/wiki/PureOnArch) and [Pure On Debian/Ubuntu](https://github.com/agraef/pure-lang/wiki/PureOnDebian/) wiki pages of the Pure project for details).
 
 ### Installing From the JGU Repositories
 
