@@ -163,6 +163,18 @@ zypper refresh
 zypper install purr-data
 ~~~
 
+### Experimental and Preview Builds
+
+We have special repositories available which provide experimental and preview builds of Purr Data straight from the git repository. You can find these at https://build.opensuse.org/project/show/home:aggraef:purr-data-git. These repositories are intended used as an alternative source for purr-data packages that include all the latest bugfixes and experimental new features which might make it into a future purr-data release (or not). You're especially welcome to use these packages if you'd like to help in testing out new features.
+
+**CAVEAT:** Only use these if you are prepared to live on the bleeding edge. These builds should **not** be considered production-ready, they are beta- or even alpha-quality software mainly intended for testing purposes.
+
+The preview repositories can be used as a drop-in replacement for the regular Purr Data repositories, or in addition to the regular repositories if you also need the classic pd-l2ork package. They provide *only* the purr-data package (and dependencies). As with the regular repositories we provide package repositories for Arch and openSUSE Tumbleweed, as well as recent Debian, Raspbian, Ubuntu, and openSUSE Leap releases, but the list of supported systems might be less extensive (as a minimum, rolling distributions and the latest stable release of each supported distribution should always be available, though).
+
+See [Installing From the JGU Repositories](#installing-from-the-jgu-repositories) above for detailed instructions, but make sure that you use the appropriate links, i.e., replace `home:aggraef` with `home:aggraef:purr-data-git` and `home:/aggraef` with `home:/aggraef:/purr-data-git` in the instructions, respectively.
+
+**Downloads:** Go to the [OBS Download](https://software.opensuse.org/download/package?package=purr-data&project=home%3Aaggraef%3Apurr-data-git), pick your Linux system, and follow the instructions.
+
 ## Installing From Source
 
 **NOTE:** Purr Data is a complicated package with many parts and many dependencies. Depending on the operating system that you use, getting all the dependencies installed can be a laborious process, and the compilation itself can take quite a while, even on modern hardware. That said, compiling Purr Data is a lot less scary than it used to be.
