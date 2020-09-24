@@ -165,7 +165,7 @@ zypper install purr-data
 
 ### Experimental and Preview Builds
 
-We have special repositories available which provide experimental and preview builds of Purr Data straight from the git repository. You can find these at https://build.opensuse.org/project/show/home:aggraef:purr-data-git. These repositories are intended as an alternative source for purr-data packages that include all the latest bugfixes and experimental new features which might make it into a future purr-data release (or not). You're especially welcome to use these packages if you'd like to help in testing out new features.
+**NEW:** We now have special repositories available which provide experimental and preview builds of Purr Data straight from the git repository. You can find these at https://build.opensuse.org/project/show/home:aggraef:purr-data-git. These repositories are intended as an alternative source for purr-data packages that include all the latest bugfixes and experimental new features which might make it into a future purr-data release (or not). You're especially welcome to use these packages if you'd like to help in testing out new features.
 
 **CAVEAT:** Only use these if you are prepared to live on the bleeding edge. These builds should **not** be considered production-ready, they are beta- or even alpha-quality software mainly intended for testing purposes.
 
