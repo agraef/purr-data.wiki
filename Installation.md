@@ -235,7 +235,7 @@ You will probably want to set up your audio and MIDI devices first. This is done
 
 ### macOS and Windows Users
 
-Configure your audio and MIDI inputs and outputs by choosing the devices from the dropdown lists in the dialog. Note that you can configure multiple inputs and outputs (up to four different devices on the "Audio", and up to ten different devices on the "MIDI") tab.
+Configure your audio and MIDI inputs and outputs by choosing the devices from the dropdown lists in the dialog. Note that you can configure multiple inputs and outputs (up to four different devices on the "Audio", and up to ten different devices on the "MIDI" tab).
 
 ![Audio and MIDI setup.](prefs-audio+midi.png)
 
