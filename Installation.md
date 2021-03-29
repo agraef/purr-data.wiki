@@ -6,9 +6,9 @@ The easiest way to get up and running is to use one of the available binary pack
 
 Mac and Windows packages are available from the Github [releases page](https://github.com/agraef/purr-data/releases).
 
-- **Current macOS / OSX versions** (10.11 or later): Download the [osx_10.11-x86_64-dmg.zip](https://github.com/agraef/purr-data/releases/download/2.11.0/osx_10.11-x86_64-dmg.zip) package. Double-clicking unzips the package, giving you an OSX disk image (.dmg) file. Double-click the dmg file and install the application into your Applications folder as usual. For **older macOS / OSX versions** (10.8 and later), use the [osx_10.8-x86_64-dmg.zip](https://github.com/agraef/purr-data/releases/download/2.11.0/osx_10.8-x86_64-dmg.zip) package instead.
+- **Current macOS / OSX versions** (10.11 or later): Download the `osx_10.11-x86_64-dmg.zip` package. Double-clicking unzips the package, giving you an OSX disk image (.dmg) file. Double-click the dmg file and install the application into your Applications folder as usual. For **older macOS / OSX versions** (10.8 and later), use the `osx_10.8-x86_64-dmg.zip` package instead.
 
-- **Windows** (XP, Vista, 7, 8, 10): Download the [windows-i386.zip](https://github.com/agraef/purr-data/releases/download/2.11.0/windows-i386.zip) file, double-click to unpack it and run the installer executable inside. Please note that this is a 32 bit package, but it will work fine on the latest (64 bit) flavors of Windows.
+- **Windows** (Vista, 7, 8, 10): Download the `win10-i386.zip` (32 bit) or the `win10-x86_64.zip` (64 bit) package, double-click to unpack it and run the installer executable inside. We recommend the 64 bit package for the latest (64 bit) flavors of Windows, but the 32 bit package should also work there, as well as on legacy 32 bit Windows versions.
 
 Note that depending on your OS you may have to go through the necessary incantations to allow the OS to install and run an unsigned application. On **macOS**, when running the application for the first time, launch the program by right-clicking it in the Application folder, choosing "Open", and then confirm that you want to run the application. On **Windows**, you have to confirm that you want the installer to modify your system.
 
