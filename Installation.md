@@ -217,7 +217,7 @@ This will build a minimal, no-frills, vanilla-like Purr Data system with just th
 
 ### Using MacPorts
 
-When compiling on the Mac, the [build instructions](https://github.com/agraef/purr-data/blob/master/README.md#osx-64-bit-using-homebrew) tell you to install dependencies from [Homebrew](https://brew.sh/). If you have Homebrew on your Mac already, that's fine, but if you're using [MacPorts](https://www.macports.org/) instead, then you can also just install the dependencies from there. This requires a few [changes](https://bitbucket.org/agraef/purr-data/commits/0af5e09226204707f3a95bf07e951c3106433ae5) in the embed-MacOSX-dependencies.sh script, however. If you go that route, you can just use my [macports-build](https://bitbucket.org/agraef/purr-data/branch/macports-build) branch on Bitbucket in lieu of the main repository. You can grab that branch as follows:
+When compiling on the Mac, the [build instructions](https://github.com/agraef/purr-data/blob/master/README.md#osx-64-bit-using-homebrew) tell you to install dependencies from [Homebrew](https://brew.sh/). If you have Homebrew on your Mac already, that's fine, but if you're using [MacPorts](https://www.macports.org/) instead, then you can also just install the dependencies from there. This requires a few [changes](https://bitbucket.org/agraef/purr-data/commits/macports-build) in the embed-MacOSX-dependencies.sh script, however. If you go that route, you can just use my [macports-build](https://bitbucket.org/agraef/purr-data/branch/macports-build) branch on Bitbucket in lieu of the main repository. You can grab that branch as follows:
 
 ~~~
 git clone --branch=macports-build https://agraef@bitbucket.org/agraef/purr-data.git
