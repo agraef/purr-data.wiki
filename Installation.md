@@ -30,7 +30,7 @@ OBS maintains package collections for different distributions in different packa
 
 - [Raspbian_9.0][], [Raspbian_10][]
 
-- [xUbuntu_16.04][], [xUbuntu_18.04][], [xUbuntu_19.04][], [xUbuntu_19.10][], [xUbuntu_20.04][]
+- [xUbuntu_16.04][], [xUbuntu_18.04][], [xUbuntu_19.04][], [xUbuntu_19.10][], [xUbuntu_20.04][], [xUbuntu_20.10][]
 
 - [openSUSE Leap 15.0][], [openSUSE Leap 15.1][], [openSUSE Tumbleweed][]
 
@@ -41,6 +41,7 @@ OBS maintains package collections for different distributions in different packa
 [Debian_9.0]: https://download.opensuse.org/repositories/home:aggraef/Debian_9.0
 [Raspbian_10]: https://download.opensuse.org/repositories/home:aggraef/Raspbian_10
 [Raspbian_9.0]: https://download.opensuse.org/repositories/home:aggraef/Raspbian_9.0
+[xUbuntu_20.10]: https://download.opensuse.org/repositories/home:aggraef/xUbuntu_20.10
 [xUbuntu_20.04]: https://download.opensuse.org/repositories/home:aggraef/xUbuntu_20.04
 [xUbuntu_19.10]: https://download.opensuse.org/repositories/home:aggraef/xUbuntu_19.10
 [xUbuntu_19.04]: https://download.opensuse.org/repositories/home:aggraef/xUbuntu_19.04
