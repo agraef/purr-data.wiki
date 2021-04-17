@@ -32,7 +32,7 @@ OBS maintains package collections for different distributions in different packa
 
 - [xUbuntu_16.04][], [xUbuntu_18.04][], [xUbuntu_19.04][], [xUbuntu_19.10][], [xUbuntu_20.04][], [xUbuntu_20.10][]
 
-- [openSUSE Leap 15.0][], [openSUSE Leap 15.1][], [openSUSE Tumbleweed][]
+- [openSUSE Leap 15.0][], [openSUSE Leap 15.1][], [openSUSE Leap 15.2][], [openSUSE Leap 15.3][], [openSUSE Tumbleweed][]
 
 [Arch]: https://download.opensuse.org/repositories/home:aggraef/Arch
 [Debian_Testing]: https://download.opensuse.org/repositories/home:aggraef/Debian_Testing
@@ -49,6 +49,8 @@ OBS maintains package collections for different distributions in different packa
 [xUbuntu_16.04]: https://download.opensuse.org/repositories/home:aggraef/xUbuntu_16.04
 [openSUSE Leap 15.0]: https://download.opensuse.org/repositories/home:aggraef/openSUSE_Leap_15.0
 [openSUSE Leap 15.1]: https://download.opensuse.org/repositories/home:aggraef/openSUSE_Leap_15.1
+[openSUSE Leap 15.2]: https://download.opensuse.org/repositories/home:aggraef/openSUSE_Leap_15.2
+[openSUSE Leap 15.3]: https://download.opensuse.org/repositories/home:aggraef/openSUSE_Leap_15.3
 [openSUSE Tumbleweed]: https://download.opensuse.org/repositories/home:aggraef/openSUSE_Tumbleweed
 
 This encompasses Arch Linux, the most recent Debian and Ubuntu releases, Raspbian which is the Debian derivative running on the Raspberry Pi, as well as openSUSE Leap (the stable release) and Tumbleweed (the rolling release).
