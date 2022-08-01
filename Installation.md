@@ -14,59 +14,26 @@ Note that depending on your OS you may have to go through the necessary incantat
 
 ## Linux
 
-The Johannes Gutenberg University (JGU) at Mainz/Germany maintains a collection of packages hosted on SuSE's [Open Build Service](https://build.opensuse.org/) (OBS). For want of a catchier name, these are also called the **JGU repositories**. You can find them at https://build.opensuse.org/project/show/home:aggraef.
+The Johannes Gutenberg University (JGU) at Mainz/Germany maintains a collection of packages hosted on SuSE's [Open Build Service](https://build.opensuse.org/) (OBS). For want of a catchier name, these are also called the **JGU repositories**. You can find them in the [purr-data-jgu](https://build.opensuse.org/project/show/home:aggraef:purr-data-jgu) project.
 
 ### Installing From the JGU Repositories
 
-**TL;DR:** Go to the [OBS Download](https://software.opensuse.org/download/package?package=purr-data&project=home%3Aaggraef), pick your Linux system, and follow the instructions.
+**TL;DR:** Go to the [OBS Download](https://software.opensuse.org/download/package?package=purr-data&project=home%3Aaggraef%3Apurr-data-jgu), pick your Linux system, and follow the instructions.
 
-Detailed instructions follow.
-
-OBS maintains package collections for different distributions in different package repositories. At the time of this writing, we have the following repositories available:
-
-- [Arch][]
-
-- [Debian_9.0][], [Debian_10][], [Debian_Testing][], [Debian_Unstable][]
-
-- [Raspbian_9.0][], [Raspbian_10][]
-
-- [xUbuntu_16.04][], [xUbuntu_18.04][], [xUbuntu_19.04][], [xUbuntu_19.10][], [xUbuntu_20.04][], [xUbuntu_20.10][]
-
-- [openSUSE Leap 15.0][], [openSUSE Leap 15.1][], [openSUSE Leap 15.2][], [openSUSE Leap 15.3][], [openSUSE Tumbleweed][]
-
-[Arch]: https://download.opensuse.org/repositories/home:aggraef/Arch
-[Debian_Testing]: https://download.opensuse.org/repositories/home:aggraef/Debian_Testing
-[Debian_Unstable]: https://download.opensuse.org/repositories/home:aggraef/Debian_Unstable
-[Debian_10]: https://download.opensuse.org/repositories/home:aggraef/Debian_10
-[Debian_9.0]: https://download.opensuse.org/repositories/home:aggraef/Debian_9.0
-[Raspbian_10]: https://download.opensuse.org/repositories/home:aggraef/Raspbian_10
-[Raspbian_9.0]: https://download.opensuse.org/repositories/home:aggraef/Raspbian_9.0
-[xUbuntu_20.10]: https://download.opensuse.org/repositories/home:aggraef/xUbuntu_20.10
-[xUbuntu_20.04]: https://download.opensuse.org/repositories/home:aggraef/xUbuntu_20.04
-[xUbuntu_19.10]: https://download.opensuse.org/repositories/home:aggraef/xUbuntu_19.10
-[xUbuntu_19.04]: https://download.opensuse.org/repositories/home:aggraef/xUbuntu_19.04
-[xUbuntu_18.04]: https://download.opensuse.org/repositories/home:aggraef/xUbuntu_18.04
-[xUbuntu_16.04]: https://download.opensuse.org/repositories/home:aggraef/xUbuntu_16.04
-[openSUSE Leap 15.0]: https://download.opensuse.org/repositories/home:aggraef/openSUSE_Leap_15.0
-[openSUSE Leap 15.1]: https://download.opensuse.org/repositories/home:aggraef/openSUSE_Leap_15.1
-[openSUSE Leap 15.2]: https://download.opensuse.org/repositories/home:aggraef/openSUSE_Leap_15.2
-[openSUSE Leap 15.3]: https://download.opensuse.org/repositories/home:aggraef/openSUSE_Leap_15.3
-[openSUSE Tumbleweed]: https://download.opensuse.org/repositories/home:aggraef/openSUSE_Tumbleweed
-
-This encompasses Arch Linux, the most recent Debian and Ubuntu releases, Raspbian which is the Debian derivative running on the Raspberry Pi, as well as openSUSE Leap (the stable release) and Tumbleweed (the rolling release).
-
-(Note the "x" in front of the Ubuntu release names. Apparently that's just the generic OBS name for all Ubuntu flavors. In any case, you'll have to follow that naming scheme to get to the package repositories.)
+OBS maintains package collections for different distributions in different package repositories. The precise set of distributions and their versions keep changing over time. You can find the full list by clicking on the OBS Download link above. At the time of this writing, we have repositories for Arch Linux, the most recent Debian and Ubuntu releases, Raspbian which is the Debian derivative running on the Raspberry Pi, and all recent Fedora releases.
 
 Each repository has its own URL from which you can either download packages and install them manually, or add the repository to your distribution's package manager as explained below. You can find them by clicking on the links above (pick your system and version).
 
+Here are a few examples for your perusal, but make sure that you check the download instructions on the OBS Download page itself for details and more current information.
+
 #### Arch
 
-The following goes into /etc/pacman.conf:
+The quick and dirty way is to edit /etc/pacman.conf and add the following:
 
 ~~~
-[home_aggraef_Arch]
+[home_aggraef_purr-data-jgu_Arch]
 SigLevel = Never
-Server = https://download.opensuse.org/repositories/home:aggraef/Arch/$arch
+Server = https://download.opensuse.org/repositories/home:/aggraef:/purr-data-jgu/Arch/$arch
 ~~~
 
 Then just run:
@@ -76,111 +43,45 @@ pacman -Sy
 pacman -S purr-data
 ~~~
 
-To also install "classic" Pd-l2ork (this will pull in some additional dependencies):
+All of this needs to be done as root, using either `sudo` or `su`.
 
-~~~
-pacman -S pd-l2ork
-~~~
-
-(All of this needs to be done as root, using either `sudo` or `su`.)
+This is a simplified procedure, bypassing pacman's GPG checks. On the OBS Download page, you'll find the full instructions which also include the necessary preparations to install the GPG key of the repository needed to verify the package source. In this case remove the `SigLevel = Never` line in pacman.conf.
 
 #### Debian
 
-You should import the repository key first, so that the packages can be updated automatically (this only needs to be done once):
+Add the repository to your apt sources and import the repository key (this only needs to be done once):
 
 ~~~
-wget -nv https://download.opensuse.org/repositories/home:aggraef/Debian_10/Release.key
-apt-key add Release.key
+echo 'deb http://download.opensuse.org/repositories/home:/aggraef:/purr-data-jgu/Debian_11/ /' | sudo tee /etc/apt/sources.list.d/home:aggraef:purr-data-jgu.list
+curl -fsSL https://download.opensuse.org/repositories/home:aggraef:purr-data-jgu/Debian_11/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/home_aggraef_purr-data-jgu.gpg > /dev/null
 ~~~
 
-Then add the repository to your apt sources as follows (taking Debian 10 as an example):
+Use "Debian_10" instead if you're still running Debian Buster rather than Bullseye; likewise if you're running Unstable or Testing. The same commands work for Raspbian and Ubuntu, using "Raspbian" or "xUbuntu" and the appropriate version numbers in lieu of "Debian_11".
+
+**NOTE:** This creates the source in a separate file /etc/apt/sources.list.d/home:aggraef:purr-data-jgu.list. You can just remove this file when you don't need the repository any more.
+
+Finally, sync the repository data and install the package:
 
 ~~~
-echo 'deb http://download.opensuse.org/repositories/home:/aggraef/Debian_10/ /' > /etc/apt/sources.list.d/home:aggraef.list
-apt update
+sudo apt update
+sudo apt install purr-data
 ~~~
 
-**NOTE:** This creates the source in a separate file /etc/apt/sources.list.d/home:aggraef.list. You can just remove this file when you don't need the repository any more.
+#### Fedora
 
-Finally install the package:
-
-~~~
-apt install purr-data
-~~~
-
-To also install "classic" Pd-l2ork (this will pull in some additional dependencies):
+Using dnf, add the repository as follows (this only needs to be done once):
 
 ~~~
-apt install pd-l2ork
+sudo dnf config-manager --add-repo https://download.opensuse.org/repositories/home:aggraef:purr-data-jgu/Fedora_36/home:aggraef:purr-data-jgu.repo
 ~~~
 
-All of this needs to be done as root, using either `sudo` or `su`. Use "Debian_9.0" instead if you're running Debian Stretch rather than Buster; likewise if you're running Unstable or Testing.
+Use "Fedora_35" instead if you're still running that version; likewise for Rawhide (the current development version of Fedora).
 
-#### Raspbian
-
-This works exactly the same as Debian, using "Raspbian" in lieu of "Debian":
+Install the package with:
 
 ~~~
-sudo su
-
-wget -nv https://download.opensuse.org/repositories/home:aggraef/Raspbian_10/Release.key
-apt-key add Release.key
-
-echo 'deb http://download.opensuse.org/repositories/home:/aggraef/Raspbian_10/ /' > /etc/apt/sources.list.d/home:aggraef.list
-apt update
-
-apt install purr-data
+sudo dnf install purr-data
 ~~~
-
-Use "Raspbian_9.0" instead if you're running Raspbian Stretch rather than Buster.
-
-#### Ubuntu
-
-Again, this works exactly the same as Debian, using, e.g., "xUbuntu_20.04" in lieu of "Debian_10":
-
-~~~
-sudo su
-
-wget -nv https://download.opensuse.org/repositories/home:aggraef/xUbuntu_20.04/Release.key
-apt-key add Release.key
-
-echo 'deb http://download.opensuse.org/repositories/home:/aggraef/xUbuntu_20.04/ /' > /etc/apt/sources.list.d/home:aggraef.list
-apt update
-
-apt install purr-data
-~~~
-
-Replace "20.04" with the version of Ubuntu you use.
-
-#### openSUSE
-
-**NOTE:** The openSUSE builds are somewhat experimental right now. In particular, the flite external is not supported, because the required dependencies are not available. Also note that some of the multimedia functionality (Gem video, in particular) will require proprietary media codecs and thus won't work in stock openSUSE. You will need to add third-party repositories like [Packman](https://en.opensuse.org/Additional_package_repositories#Packman) to make these work.
-
-We take Tumbleweed as an example here, if you're running Leap then replace "Tumbleweed" with "Leap_15.1" or whatever version you use.
-
-~~~
-sudo su
-
-zypper addrepo https://download.opensuse.org/repositories/home:aggraef/openSUSE_Tumbleweed/home:aggraef.repo
-zypper refresh
-zypper install purr-data
-~~~
-
-### Experimental and Preview Builds
-
-**NEW:** We now have special repositories available which provide experimental and preview builds of Purr Data straight from the git repository. You can find these at https://build.opensuse.org/project/show/home:aggraef:purr-data-git. These repositories are intended as an alternative source for purr-data packages that include all the latest bugfixes and experimental new features which might make it into a future purr-data release (or not). You're especially welcome to use these packages if you'd like to help in testing out new features.
-
-**CAVEAT:** Only use these if you are prepared to live on the bleeding edge. These builds should **not** be considered production-ready, they may be beta- or even alpha-quality and are mainly intended for testing purposes.
-
-That said, we don't publish software that we haven't given at least *some* testing ourselves. So it's usually quite safe to use these packages despite the caveats, but you should at least test them out before deploying them. Also note that these repositories might get quite a lot of updates at times, and experimental features may often be removed again in the next update. But if you can live with the volatility, this is a great way to get your hands on new features as early as possible.
-
-The preview repositories can be used as drop-in replacements for the regular Purr Data repositories, or in addition to the regular repositories if you also need the classic pd-l2ork package. If you already have Purr Data installed, you don't even need to subscribe to the preview repository; you can just grab the binary package using the download link below and manually install the downloaded package.
-
-The preview repositories provide *only* the purr-data package (and dependencies). As with the regular repositories we provide package repositories for Arch and openSUSE Tumbleweed, as well as recent Debian, Raspbian, Ubuntu, and openSUSE Leap releases, but the list of supported systems might be less extensive (rolling distributions and the latest stable release of each supported distribution should always be available, though).
-
-To subscribe to one of these repositories, see [Installing From the JGU Repositories](#installing-from-the-jgu-repositories) above for detailed instructions, but make sure that you use the appropriate links, i.e., replace `home:aggraef` with `home:aggraef:purr-data-git` and `home:/aggraef` with `home:/aggraef:/purr-data-git` in the instructions, respectively.
-
-**Downloads:** Go to the [OBS Download](https://software.opensuse.org/download/package?package=purr-data&project=home%3Aaggraef%3Apurr-data-git), pick your Linux system, and follow the instructions.
 
 ## Installing From Source
 
