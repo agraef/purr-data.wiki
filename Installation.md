@@ -167,7 +167,7 @@ Note that there is no built-in Jack MIDI support in Purr Data right now. However
 
 ![Linux Jack MIDI setup.](screenie-a2jmidid.png)
 
-**NOTE:** None of the above seems necessary on systems running [Pipewire](https://pipewire.org/) with the pipewire-jack module, which completely replaces Jack1 and Jack2, and Pipewire will have the ALSA-Jack MIDI bridge automatically enabled. (At least that's the case on my system, YMMV.)
+**NOTE:** None of the above seems necessary on systems running [Pipewire](https://pipewire.org/) with the pipewire-jack module, which completely replaces Jack1 and Jack2. Pipewire will have the ALSA-Jack MIDI bridge automatically enabled. (At least that's the case on my system, YMMV.)
 
 ## Submit Your Feedback
 
