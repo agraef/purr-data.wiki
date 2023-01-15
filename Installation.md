@@ -6,11 +6,11 @@ The easiest way to get up and running is to use one of the available binary pack
 
 Mac and Windows packages are available from the Github [releases page](https://github.com/agraef/purr-data/releases).
 
-- **Current macOS / OSX versions** (10.11 or later): Download the **OSX 10.11** package (tagged simply **osx** in the latest releases). Some releases are packaged as zip files, in that case double-clicking unzips the package, giving you an OSX disk image (.dmg) file. Double-click the dmg file and install the application into your Applications folder as usual. For older Purr Data versions, we also distribute  **OSX 10.8** packages, which are intended for older OSX versions (10.8 and later). All the Mac packages are for 64 bit Intel Mac systems, we don't have any packages for Apple silicon Macs (yet).
+- **Current macOS / OSX versions** (10.11 or later): Download the dmg package (.dmg disk image file). Some releases are packaged as zip files, in that case you'll have to unzip the package first. Double-click the dmg file and install the application into your Applications folder as usual. For (very) old Purr Data versions, we also distribute  **OSX 10.8** packages, which are intended for older OSX versions (10.8 and later). All the Mac packages are for 64 bit Intel Mac systems, we don't have any packages for Apple Silicon Macs (yet), but the latest builds for x86_64 will run fine on M1/M2 Macs via Rosetta 2.
 
-- **Windows** (Vista, 7, 8, 10): Download the **32 bit** (i386, WIN32, or mingw32) or the **64 bit** (x86_64, WIN64, or mingw64) package. Some releases are packaged as zip files, in that case double-clicking unzips the package, giving you an installer executable. Double-click the installer and run through the installation as usual. We recommend the 64 bit package for the latest (64 bit) flavors of Windows, but the 32 bit package should also work there, as well as on legacy 32 bit Windows versions.
+- **Windows** (Vista, 7, 8, 10+): Download the exe installer. Some releases are packaged as zip files, in that case you'll have to unzip the package first. Double-click the installer and run through the installation as usual. We only ship 64 bit (x86_64) packages with the latest releases, but older releases still offer 32 bit packages as well, which should work on legacy 32 bit Windows systems.
 
-Note that depending on your OS you may have to go through the necessary incantations to allow the OS to install and run an unsigned application. On **macOS**, when running the application for the first time, launch the program by right-clicking it in the Application folder, choosing "Open", and then confirm that you want to run the application. On **Windows**, you have to confirm that you want the installer to modify your system.
+Note that depending on your OS you may have to go through the necessary incantations to allow the OS to install and run an unsigned application. On **macOS** with Gatekeeper enabled, to run the application for the first time, choose "Open" on the application icon and then confirm that you in fact want to run the application. On **Windows**, you have to confirm that you want the installer to modify your system.
 
 ## Linux
 
@@ -72,10 +72,10 @@ sudo apt install purr-data
 Using dnf, add the repository as follows (this only needs to be done once):
 
 ~~~
-sudo dnf config-manager --add-repo https://download.opensuse.org/repositories/home:aggraef:purr-data-jgu/Fedora_36/home:aggraef:purr-data-jgu.repo
+sudo dnf config-manager --add-repo https://download.opensuse.org/repositories/home:aggraef:purr-data-jgu/Fedora_37/home:aggraef:purr-data-jgu.repo
 ~~~
 
-Use "Fedora_35" instead if you're still running that version; likewise for Rawhide (the current development version of Fedora).
+Use "Fedora_36" instead if you're still running that version; likewise for Rawhide (the current development version of Fedora).
 
 Install the package with:
 
@@ -121,15 +121,11 @@ There are some ways to speed up the build, please check the Makefile for details
 
 This will build a minimal, no-frills, vanilla-like Purr Data system with just the essential externals included. This build finishes *much* faster. It will also lack the everything-and-the-kitchen-sink collection of externals which a Purr Data installation normally includes. But vanilla Pd users might actually prefer it that way.
 
-### Using MacPorts
+You can still include whatever additionals externals you want by using the `addons` variable when running `make`:
 
-When compiling on the Mac, the [build instructions](https://github.com/agraef/purr-data/blob/master/README.md#osx-64-bit-using-homebrew) tell you to install dependencies from [Homebrew](https://brew.sh/). If you have Homebrew on your Mac already, that's fine, but if you're using [MacPorts](https://www.macports.org/) instead, then you can also just install the dependencies from there. This requires a few [changes](https://bitbucket.org/agraef/purr-data/commits/macports-build) in the embed-MacOSX-dependencies.sh script, however. If you go that route, you can just use my [macports-build](https://bitbucket.org/agraef/purr-data/branch/macports-build) branch on Bitbucket in lieu of the main repository. You can grab that branch as follows:
+    make light addons='pdlua fluid mrpeach'
 
-~~~
-git clone --branch=macports-build https://agraef@bitbucket.org/agraef/purr-data.git
-~~~
-
-Then make sure that you have the requisite [Mac dependencies](https://github.com/agraef/purr-data/blob/master/README.md#osx-64-bit-using-homebrew) installed from MacPorts and compile as explained above.
+Note that this will include the specified externals in the resulting package, but they won't be enabled automatically. After installing and launching Purr Data for the first time, you'll have to go the Startup tab in the Preferences and adjust the options there accordingly. Usually adding the externals that you want to use to the Search Paths will be enough, but that depends on the particular external. 
 
 ## Running Purr Data
 
