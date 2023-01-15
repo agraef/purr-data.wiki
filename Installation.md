@@ -125,7 +125,7 @@ You can still include whatever additional externals you want by using the `addon
 
     make light addons='pdlua fluid mrpeach'
 
-Note that this will include the specified externals in the resulting package, but they won't be enabled automatically. After installing and launching Purr Data for the first time, you'll have to go the Startup tab in the Preferences and adjust the options there accordingly. Usually adding the externals that you want to use to the Search Paths will be enough, but that depends on the particular external. 
+Since even the light build includes the libdir loader, most externals added in this way will just work without any further ado, although some externals might still require some post-install setup work to make them work as expected, such as adding search paths or startup libraries on the Startup tab in the Preferences. 
 
 ## Running Purr Data
 
