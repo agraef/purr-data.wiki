@@ -121,7 +121,7 @@ There are some ways to speed up the build, please check the Makefile for details
 
 This will build a minimal, no-frills, vanilla-like Purr Data system with just the essential externals included. This build finishes *much* faster. It will also lack the everything-and-the-kitchen-sink collection of externals which a Purr Data installation normally includes. But vanilla Pd users might actually prefer it that way.
 
-You can still include whatever additionals externals you want by using the `addons` variable when running `make`:
+You can still include whatever additional externals you want by using the `addons` variable when running `make`:
 
     make light addons='pdlua fluid mrpeach'
 
