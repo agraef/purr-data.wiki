@@ -125,7 +125,7 @@ You can still include whatever additional externals you want by using the `addon
 
     make light addons='pdlua fluid mrpeach'
 
-Since even the light build includes the libdir loader, most externals added in this way will just work without any further ado, although some externals might still require some post-install setup work to make them work as expected, such as adding search paths or startup libraries on the Startup tab in the Preferences. 
+Since even the light build includes the libdir loader, most externals added in this way will just work without any further ado, although some externals might still require some post-install setup to make them work as expected, such as adding search paths or startup libraries on the Startup tab in the Preferences. 
 
 ## Running Purr Data
 
