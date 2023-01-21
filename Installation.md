@@ -4,11 +4,11 @@ The easiest way to get up and running is to use one of the available binary pack
 
 ## macOS and Windows
 
-Mac and Windows packages are available from the Github [releases page](https://github.com/agraef/purr-data/releases).
+Mac and Windows packages are available from the Github [releases page](https://github.com/agraef/purr-data/releases). Most releases are packaged as zip files; the package name will indicate what operating system and cpu architecture they have been built for. "macos" indicates a macOS, "mingw" a Windows package, "x86_64" denotes an Intel 64 bit package. You'll have to unzip the package first, which will give you a disk image (.dmg file) for macOS, or an executable installer (.exe file) for Windows.
 
-- **Current macOS / OSX versions** (10.11 or later): Download the dmg package (.dmg disk image file). Some releases are packaged as zip files, in that case you'll have to unzip the package first. Double-click the dmg file and install the application into your Applications folder as usual. For (very) old Purr Data versions, we also distribute  **OSX 10.8** packages, which are intended for older OSX versions (10.8 and later). All the Mac packages are for 64 bit Intel Mac systems, we don't have any packages for Apple Silicon Macs (yet), but the latest builds for x86_64 will run fine on M1/M2 Macs via Rosetta 2.
+- **Current macOS / OSX versions** (10.11 or later): Double-click the dmg file and install the application into your Applications folder as usual. For (very) old Purr Data versions, we also distribute  **OSX 10.8** packages, which are intended for older OSX versions (10.8 and later). All the Mac packages are for 64 bit Intel Mac systems, we don't have any native packages for Apple Silicon Macs (yet). But the latest builds for x86_64 will run fine on M1/M2 Macs via Rosetta 2.
 
-- **Windows** (Vista, 7, 8, 10+): Download the exe installer. Some releases are packaged as zip files, in that case you'll have to unzip the package first. Double-click the installer and run through the installation as usual. We only ship 64 bit (x86_64) packages with the latest releases, but older releases still offer 32 bit packages as well, which should work on legacy 32 bit Windows systems.
+- **Windows** (Vista, 7, 8, 10+): Double-click the installer executable and run through the installation as usual. We only ship 64 bit (x86_64) packages with the latest releases, but older releases still offer 32 bit packages as well, which should work on legacy 32 bit Windows systems.
 
 Note that depending on your OS you may have to go through the necessary incantations to allow the OS to install and run an unsigned application. On **macOS** with Gatekeeper enabled, to run the application for the first time, choose "Open" on the application icon and then confirm that you in fact want to run the application. On **Windows**, you have to confirm that you want the installer to modify your system.
 
@@ -20,7 +20,7 @@ The Johannes Gutenberg University (JGU) at Mainz/Germany maintains a collection 
 
 **TL;DR:** Go to the [OBS Download](https://software.opensuse.org/download/package?package=purr-data&project=home%3Aaggraef%3Apurr-data-jgu), pick your Linux system, and follow the instructions.
 
-OBS maintains package collections for different distributions in different package repositories. The precise set of distributions and their versions keep changing over time. You can find the full list by clicking on the OBS Download link above. At the time of this writing, we have repositories for Arch Linux, the most recent Debian and Ubuntu releases, Raspbian which is the Debian derivative running on the Raspberry Pi, and all recent Fedora releases.
+OBS maintains package collections for different distributions in different package repositories. The precise set of distributions and their versions keep changing over time. You can find the full list by clicking on the OBS Download link above. At the time of this writing, we have repositories for Arch Linux, the most recent Debian and Ubuntu releases, Raspbian which is the Debian derivative running on the Raspberry Pi, and recent Fedora releases.
 
 Each repository has its own URL from which you can either download packages and install them manually, or add the repository to your distribution's package manager as explained below. You can find them by clicking on the links above (pick your system and version).
 
