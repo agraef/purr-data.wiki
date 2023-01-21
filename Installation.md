@@ -10,7 +10,7 @@ Mac and Windows packages are available from the Github [releases page](https://g
 
 - **Windows** (Vista, 7, 8, 10+): Double-click the installer executable and run through the installation as usual. We only ship 64 bit (x86_64) packages with the latest releases, but older releases still offer 32 bit packages as well, which should work on legacy 32 bit Windows systems.
 
-Note that depending on your OS you may have to go through the necessary incantations to allow the OS to install and run an unsigned application. On **macOS** with Gatekeeper enabled, to run the application for the first time, choose "Open" on the application icon and then confirm that you in fact want to run the application. On **Windows**, you have to confirm that you want the installer to modify your system.
+Note that depending on your OS you may have to go through the necessary incantations to allow the OS to install and run an unsigned application. On **macOS** with Gatekeeper enabled, to run the application for the first time, choose "Open" on the application icon and then confirm that you in fact want to run the application. Likewise, on **Windows**, you may have to click on "More Information" and confirm that you want to install anyway.
 
 ## Linux
 
