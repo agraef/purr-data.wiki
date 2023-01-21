@@ -22,7 +22,7 @@ Note that the OBS maintains package collections for different distributions in d
 
 ## Development Builds
 
-These will be for you if you like to live on the bleeding edge, test out things early to help with development, or just need a new feature or bugfix that isn't available in the published releases yet. The latest development builds can always be found on the [Actions](https://github.com/agraef/purr-data/actions) tab. They resemble what you find on the Releases page, but are built from recent commits to the master, release and testing branches in the source repository. Please note that these are intended for testing purposes only, so it's usually not advisable to use them live on stage. Also, these builds are only kept around for two days, so better grab them while they are hot. 😉
+These will be for you if you like to test out things early to help with development, or just need a new feature or bugfix that isn't available in the published releases yet. The latest development builds can always be found on the [Actions](https://github.com/agraef/purr-data/actions) tab. They resemble what you find on the Releases page, but are built from recent commits to the master, release and testing branches in the source repository. Please note that these are intended for testing purposes only, so it's usually not advisable to use them live on stage. Also, these builds are only kept around for two days, so better grab them while they are hot.
 
 ## Installing From Source
 
