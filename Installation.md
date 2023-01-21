@@ -6,7 +6,7 @@ The easiest way to get up and running is to use one of the available binary pack
 
 Mac and Windows packages are available from the Github [releases page](https://github.com/agraef/purr-data/releases). Most releases are packaged as zip files; the package name will indicate what operating system and cpu architecture they have been built for. "macos" indicates a macOS, "mingw" a Windows package, "x86_64" denotes an Intel 64 bit package. You'll have to unzip the package first, which will give you a disk image (.dmg file) for macOS, or an executable installer (.exe file) for Windows.
 
-- **Current macOS / OSX versions** (10.11 or later): Double-click the dmg file and install the application into your Applications folder as usual. For (very) old Purr Data versions, we also distribute  **OSX 10.8** packages, which are intended for older OSX versions (10.8 and later). All the Mac packages are for 64 bit Intel Mac systems, we don't have any native packages for Apple Silicon Macs (yet). But the latest builds for x86_64 will run fine on M1/M2 Macs via Rosetta 2.
+- **macOS / OSX** (10.11 or later): Double-click the dmg file and install the application into your Applications folder as usual. All Mac packages are for 64 bit Intel Mac systems, we don't have any native packages for Apple Silicon Macs (yet). But the latest builds for x86_64 will run fine on M1/M2 Macs via Rosetta 2.
 
 - **Windows** (Vista, 7, 8, 10+): Double-click the installer executable and run through the installation as usual. We only ship 64 bit (x86_64) packages with the latest releases, but older releases still offer 32 bit packages as well, which should work on legacy 32 bit Windows systems.
 
@@ -14,74 +14,15 @@ Note that depending on your OS you may have to go through the necessary incantat
 
 ## Linux
 
-The Johannes Gutenberg University (JGU) at Mainz/Germany maintains a collection of packages hosted on SuSE's [Open Build Service](https://build.opensuse.org/) (OBS). For want of a catchier name, these are also called the **JGU repositories**. You can find them in the [purr-data-jgu](https://build.opensuse.org/project/show/home:aggraef:purr-data-jgu) project.
+A zipped-up Debian package for **Ubuntu** (22.04 LTS and compatible distributions) is offered along the Mac and Windows packages on the Github [releases page](https://github.com/agraef/purr-data/releases). (These are a recent addition, so don't expect to find this package in older releases.)
 
-### Installing From the JGU Repositories
+In addition, the Johannes Gutenberg University (JGU) at Mainz/Germany maintains a large collection of packages hosted on SuSE's [Open Build Service](https://build.opensuse.org/) (OBS). For want of a catchier name, these are also called the **JGU packages**. You can find them in the [purr-data-jgu](https://build.opensuse.org/project/show/home:aggraef:purr-data-jgu) project. To install any of these, go to the [OBS Download](https://software.opensuse.org/download/package?package=purr-data&project=home%3Aaggraef%3Apurr-data-jgu) page, pick your Linux system, and follow the instructions.
 
-**TL;DR:** Go to the [OBS Download](https://software.opensuse.org/download/package?package=purr-data&project=home%3Aaggraef%3Apurr-data-jgu), pick your Linux system, and follow the instructions.
+Note that the OBS maintains package collections for different distributions in different package repositories. The precise set of distributions and their versions keep changing over time. You can find the full list by clicking on the OBS Download link above. At the time of this writing, we have repositories for Arch Linux, the most recent Debian and Ubuntu releases, Raspbian which is the Debian derivative running on the Raspberry Pi, and recent Fedora releases.
 
-OBS maintains package collections for different distributions in different package repositories. The precise set of distributions and their versions keep changing over time. You can find the full list by clicking on the OBS Download link above. At the time of this writing, we have repositories for Arch Linux, the most recent Debian and Ubuntu releases, Raspbian which is the Debian derivative running on the Raspberry Pi, and recent Fedora releases.
+## Development Builds
 
-Each repository has its own URL from which you can either download packages and install them manually, or add the repository to your distribution's package manager as explained below. You can find them by clicking on the links above (pick your system and version).
-
-Here are a few examples for your perusal, but make sure that you check the download instructions on the OBS Download page itself for details and more current information.
-
-#### Arch
-
-The quick and dirty way is to edit /etc/pacman.conf and add the following:
-
-~~~
-[home_aggraef_purr-data-jgu_Arch]
-SigLevel = Never
-Server = https://download.opensuse.org/repositories/home:/aggraef:/purr-data-jgu/Arch/$arch
-~~~
-
-Then just run:
-
-~~~
-pacman -Sy
-pacman -S purr-data
-~~~
-
-All of this needs to be done as root, using either `sudo` or `su`.
-
-This is a simplified procedure, bypassing pacman's GPG checks. On the OBS Download page, you'll find the full instructions which also include the necessary preparations to install the GPG key of the repository needed to verify the package source. In this case remove the `SigLevel = Never` line in pacman.conf.
-
-#### Debian
-
-Add the repository to your apt sources and import the repository key (this only needs to be done once):
-
-~~~
-echo 'deb http://download.opensuse.org/repositories/home:/aggraef:/purr-data-jgu/Debian_11/ /' | sudo tee /etc/apt/sources.list.d/home:aggraef:purr-data-jgu.list
-curl -fsSL https://download.opensuse.org/repositories/home:aggraef:purr-data-jgu/Debian_11/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/home_aggraef_purr-data-jgu.gpg > /dev/null
-~~~
-
-Use "Debian_10" instead if you're still running Debian Buster rather than Bullseye; likewise if you're running Unstable or Testing. The same commands work for Raspbian and Ubuntu, using "Raspbian" or "xUbuntu" and the appropriate version numbers in lieu of "Debian_11".
-
-**NOTE:** This creates the source in a separate file /etc/apt/sources.list.d/home:aggraef:purr-data-jgu.list. You can just remove this file when you don't need the repository any more.
-
-Finally, sync the repository data and install the package:
-
-~~~
-sudo apt update
-sudo apt install purr-data
-~~~
-
-#### Fedora
-
-Using dnf, add the repository as follows (this only needs to be done once):
-
-~~~
-sudo dnf config-manager --add-repo https://download.opensuse.org/repositories/home:aggraef:purr-data-jgu/Fedora_37/home:aggraef:purr-data-jgu.repo
-~~~
-
-Use "Fedora_36" instead if you're still running that version; likewise for Rawhide (the current development version of Fedora).
-
-Install the package with:
-
-~~~
-sudo dnf install purr-data
-~~~
+These will be for you if you like to live on the bleeding edge, test out things early to help with development, or just need a new feature or bugfix that isn't available in the published releases yet. The latest development builds can always be found on the [Actions](https://github.com/agraef/purr-data/actions) tab. They resemble what you find on the Releases page, but are built from recent commits to the master, release and testing branches in the source repository. Please note that these are intended for testing purposes only, so it's usually not advisable to use them live on stage. Also, these builds are only kept around for two days, so better grab them while they are hot. 😉
 
 ## Installing From Source
 
