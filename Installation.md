@@ -12,6 +12,24 @@ Mac and Windows packages are available from the Github [releases page](https://g
 
 Note that depending on your OS you may have to go through the necessary incantations to allow the OS to install and run an unsigned application. On **macOS** with Gatekeeper enabled, to run the application for the first time, choose "Open" on the application icon and then confirm that you in fact want to run the application. Likewise, on **Windows**, you may have to click on "More Information" and confirm that you want to install anyway.
 
+### Notes on Gatekeeper
+
+On macOS, Gatekeeper can be a major nuisance trying to get an unsigned application to work, so here are some known workarounds that may help if the app refuses to launch, or you can't get access to the microphone.
+
+First, if `xattr /Applications/Purr-Data.app` reveals that Purr Data has the `com.apple.quarantine` flag set, then you can remove that flag with the following command (this needs to be run with sudo):
+
+~~~shell
+sudo xattr -r -d com.apple.quarantine /Applications/Purr-Data.app
+~~~
+
+Afterwards, the app should launch without any further ado, but you may still have trouble accessing the microphone input. Normally, the system should prompt you to give access to the microphone when the app is first launched, but if that doesn't happen, and Purr Data refuses to show up in the System Settings / Privacy & Security / Microphone settings, then you may have to self-sign the application as follows:
+
+~~~shell
+codesign --force --deep -s - /Applications/Purr-Data.app
+~~~
+
+Relaunching the app afterwards should hopefully show the prompt so that you can enable microphone access.
+
 ## Linux
 
 A zipped-up Debian package for **Ubuntu** (22.04 LTS and compatible distributions) is offered along the Mac and Windows packages on the Github [releases page](https://github.com/agraef/purr-data/releases). (These are a recent addition, so don't expect to find this package in older releases.)
