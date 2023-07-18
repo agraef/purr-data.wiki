@@ -118,11 +118,17 @@ Finally, on the **MIDI** tab leave the default ALSA option enabled, and choose t
 
 ### Using Jack MIDI with Purr Data
 
-Note that there is no built-in Jack MIDI support in Purr Data right now. However, it is possible to route data from and to Jack MIDI ports by using an **ALSA-Jack MIDI bridge**. Here's how to set that up. In QjackCtl's setup, make sure that you have selected `seq` as the MIDI driver. This exposes the ALSA sequencer ports of Purr Data (as well as any other non-Jack ALSA MIDI applications) as Jack MIDI ports, so that they can easily be connected to your Jack MIDI applications. As an alternative, you can also run [a2jmidid][] as a separate ALSA-Jack MIDI bridge. The latter method works well with both Jack1 and Jack2. Jack's built-in bridge also does the job in Jack1, but in Jack2 it doesn't list the ALSA ports by their name, so it's better to use a2jmidid in that case. When in doubt, just use a2jmidid. You can have QjackCtl autostart a2jmidid by placing the command `a2jmidid -e &` into the "Execute script after Startup" field which can be found under "Options" in QJackctl's Setup dialog. (Don't forget the trailing `&` character, otherwise QjackCtl will hang at startup!)
+Note that there is no built-in Jack MIDI support in Purr Data right now. However, it is possible to route data from and to Jack MIDI ports by using an **ALSA-Jack MIDI bridge**. This is built into all recent Jack versions. In QjackCtl's setup, just make sure that you have selected `seq` as the MIDI driver:
+
+![QjackCtl MIDI bridge](/home/ag/Sources/github/purr-data.wiki/screenie-qjackctl-midibridge.png)
+
+This exposes the ALSA sequencer ports of Purr Data (as well as any other non-Jack ALSA MIDI applications) as Jack MIDI ports, so that they can easily be connected to your Jack MIDI applications.
+
+As an alternative, you can also run [a2jmidid][] as a separate ALSA-Jack MIDI bridge. This method works well with both Jack1 and Jack2. Jack's built-in bridge also does the job in Jack1, but in Jack2 it doesn't list the ALSA ports by their name, so it's better to use a2jmidid in that case. You can have QjackCtl autostart a2jmidid by placing the command `a2jmidid -e &` into the "Execute script after Startup" field which can be found under "Options" in QJackctl's Setup dialog. (Don't forget the trailing `&` character, otherwise QjackCtl will hang at startup!)
 
 ![Linux Jack MIDI setup.](screenie-a2jmidid.png)
 
-**NOTE:** None of the above seems necessary on systems running [Pipewire](https://pipewire.org/) with the pipewire-jack module, which completely replaces Jack1 and Jack2. Pipewire will have the ALSA-Jack MIDI bridge automatically enabled. (At least that's the case on my system, YMMV.)
+**NOTE:** None of the above is necessary on systems running [Pipewire](https://pipewire.org/) with the pipewire-jack module, which completely replaces Jack. Pipewire will have its ALSA-Jack MIDI bridge automatically enabled. (At least that's the case on my system, YMMV.) However, at the time of this writing, Pipewire is still under development, so you may want to stick to a traditional Jack setup until Pipewire becomes more mature and stable.
 
 ## Submit Your Feedback
 
