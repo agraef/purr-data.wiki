@@ -120,7 +120,7 @@ Finally, on the **MIDI** tab leave the default ALSA option enabled, and choose t
 
 Note that there is no built-in Jack MIDI support in Purr Data right now. However, it is possible to route data from and to Jack MIDI ports by using an **ALSA-Jack MIDI bridge**. This is built into all recent Jack versions. In QjackCtl's setup, just make sure that you have selected `seq` as the MIDI driver:
 
-![QjackCtl MIDI bridge](/home/ag/Sources/github/purr-data.wiki/screenie-qjackctl-midibridge.png)
+![QjackCtl MIDI bridge](screenie-qjackctl-midibridge.png)
 
 This exposes the ALSA sequencer ports of Purr Data (as well as any other non-Jack ALSA MIDI applications) as Jack MIDI ports, so that they can easily be connected to your Jack MIDI applications.
 
