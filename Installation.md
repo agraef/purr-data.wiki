@@ -46,6 +46,8 @@ These will be for you if you like to test out things early to help with developm
 
 **NOTE:** Purr Data is a complicated package with many parts and many dependencies. Depending on the operating system that you use, getting all the dependencies installed can be a laborious process, and the compilation itself can take quite a while, even on modern hardware. That said, compiling Purr Data is a lot less scary than it used to be.
 
+**NOTE:** If you're building on an Apple Silicon Mac, make sure that you have your build environment set up so that it compiles for Intel x86_64 (e.g., `arch -x86_64 make`). The native M1/M2 port of Purr Data doesn't work at present.
+
 To build Purr Data from source, you'll have to clone the [git repository](https://github.com/agraef/purr-data) as follows:
 
     git clone https://github.com/agraef/purr-data
