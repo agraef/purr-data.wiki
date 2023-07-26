@@ -120,11 +120,11 @@ Finally, on the **MIDI** tab leave the default ALSA option enabled, and choose t
 
 Note that there is no built-in Jack MIDI support in Purr Data right now. However, it is possible to route data from and to Jack MIDI ports by using an **ALSA-Jack MIDI bridge**. This is built into all recent Jack versions. In QjackCtl's setup, just make sure that you have selected `seq` as the MIDI driver:
 
-![QjackCtl MIDI bridge](screenie-qjackctl-midibridge.png)
+![QjackCtl MIDI bridge.](screenie-qjackctl-midibridge.png)
 
 This exposes the ALSA sequencer ports of Purr Data (as well as any other non-Jack ALSA MIDI applications) as Jack MIDI ports, so that they can easily be connected to your Jack MIDI applications.
 
-As an alternative, you can also run [a2jmidid][] as a separate ALSA-Jack MIDI bridge. This method works well with both Jack1 and Jack2. Jack's built-in bridge also does the job in Jack1, but in Jack2 it doesn't list the ALSA ports by their name, so it's better to use a2jmidid in that case. You can have QjackCtl autostart a2jmidid by placing the command `a2jmidid -e &` into the "Execute script after Startup" field which can be found under "Options" in QJackctl's Setup dialog. (Don't forget the trailing `&` character, otherwise QjackCtl will hang at startup!)
+As an alternative, you can also run [a2jmidid][] as a separate ALSA-Jack MIDI bridge. This method works well with both Jack1 and Jack2. Jack's built-in bridge also does the job in Jack1, but in Jack2 it doesn't list the ALSA ports by their name, so it's better to use a2jmidid in that case. You can have QjackCtl autostart a2jmidid by placing the command `a2jmidid -e &` into the "Execute script after Startup" field which can be found under "Options" in QJackctl's Setup dialog. (Don't forget the trailing `&` character, otherwise QjackCtl will hang at startup! The `-e` option ensures that a2jmidid also bridges the hardware ports. You can also add `-u` to remove the MIDI device numbers which may cause trouble with patchbay applications since those numbers tend to keep changing. See the a2jmidid manual page for details.)
 
 ![Linux Jack MIDI setup.](screenie-a2jmidid.png)
 
