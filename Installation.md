@@ -137,6 +137,6 @@ That's all for now, folks. Any questions, suggestions or comments? Just drop us 
 Albert Gräf <aggraef@gmail.com>
 
 [Meet The Cat]: https://agraef.github.io/purr-data-intro
-[Jack]: http://jackaudio.org/
-[a2jmidid]: http://repo.or.cz/a2jmidid.git
+[Jack]: https://jackaudio.org/
+[a2jmidid]: https://github.com/jackaudio/a2jmidid
 [QjackCtl]: https://qjackctl.sourceforge.io/
