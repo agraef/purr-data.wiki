@@ -88,6 +88,10 @@ You can still include whatever additional externals you want by using the `addon
 
 Since even the light build includes the libdir loader, most externals added in this way will just work without any further ado, although some externals might still require some post-install setup to make them work as expected, such as adding search paths or startup libraries on the Startup tab in the Preferences. 
 
+### Building Debian Packages
+
+If you have the Debian package toolchain installed on your system, you can easily create your own source and binary deb packages in an automatic fashion by running something like `make debchange` and then `make deb` or `make debsrc` in the debuild directory in the sources. Details can be found in the comments at the beginning of debuild/Makefile. That's also the way we build our own Debian and Ubuntu packages on GitHub and the Open Build Service, so the build process is fully automatic and is continually being tested thoroughly. Note that you will have to do some initial setup work to get the Debian packaging tools up and running. If you're new to this, we recommend that you first read the [Debian](https://wiki.debian.org/Packaging) and [Ubuntu](https://canonical-ubuntu-packaging-guide.readthedocs-hosted.com/).
+
 ## Running Purr Data
 
 Having installed Purr Data, it's time to kick the tires. You can learn more about Purr Data and how to use it in our [Meet The Cat][] tutorial. Or just run the application and launch the help browser (Ctrl+B on Linux and Windows, Cmd+B on the Mac, or choose "Help Browser" from the Help menu) to discover things and have fun!
