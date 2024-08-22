@@ -86,11 +86,55 @@ You can still include whatever additional externals you want by using the `addon
 
     make light addons='pdlua fluid mrpeach'
 
-Since even the light build includes the libdir loader, most externals added in this way will just work without any further ado, although some externals might still require some post-install setup to make them work as expected, such as adding search paths or startup libraries on the Startup tab in the Preferences. 
+Since even the light build includes the libdir loader, most externals added in this way will just work without any further ado, although some externals might still require some post-install setup to make them work as expected, such as adding search paths or startup libraries on the Startup tab in the Preferences.
+
+### nw.js Version
+
+[nw.js](https://nwjs.io/) is the JavaScript runtime environment that Purr Data uses for its graphical user interface. Purr Data can be built against different nw.js versions; the default varies with platform and cpu architecture, but on Linux, Mac, and Windows our latest packages use nw.js 0.55.0, which seems to work best across modern releases of these systems. However, when running `make` you can choose which nw.js version to use with the `nwjsver` variable; `make` will download that version and use it for the build, and all subsequent builds in the same directory (the downloaded and extracted version will be cached in your working copy in the pd/nw/nw directory). For instance, to build with nw.js 0.67.1, you can run `make` as:
+
+~~~shell
+make nwjsver=0.67.1
+~~~
+
+A few caveats are in order here since not all nw.js versions work equally well with Purr Data. Specifically, versions 0.42.4 and later have [NW2](https://nwjs.io/blog/nw2-mode/), the new browser window implementation for nw.js, as default. Unfortunately, NW2 suffers from a [substantial degradation](https://github.com/nwjs/nw.js/issues/7979) in JavaScript execution performance which can make Purr Data's user interface slow and unresponsive in certain situations. Therefore our latest packages all have NW2 disabled by default. But this means that Purr Data can't be used with nw.js versions 0.68.0 and later which have another [bug](https://github.com/nwjs/nw.js/issues/7981) that breaks Purr Data's window management if NW2 is disabled. Moreover, on Linux nw.js versions 0.56.0 and later have another serious [regression](https://github.com/nwjs/nw.js/issues/8119) which causes Purr Data's file dialogs to show the wrong directories. That's why we stick to nw.js 0.55.0 for now, but this versions also suffers from yet another (albeit cosmetic) [bug](https://github.com/nwjs/nw.js/issues/7745) on Linux which causes the menu bar to be displayed incorrectly when using a dark theme on your desktop.
+
+### Patching Purr Data's nw.js
+
+So at present there is no version of nw.js which just works for everyone and everywhere. Therefore we provide a little [shell script](https://github.com/agraef/purr-data/blob/testing/l2ork_addons/patch-nwjs.sh) which lets you patch the nw.js in an existing installation of Purr Data without a recompile. By these means, you can easily tweak Purr Data's GUI so that it works best for your purposes.
+
+The script needs [bash](https://www.gnu.org/software/bash/), [sudo](https://www.sudo.ws/), and [wget](https://www.gnu.org/software/wget/). These are readily available on Linux and Mac. On Windows, you can use the [msys2](https://www.msys2.org/) shell. Which also has wget, but not sudo, which is why the script has been set up to work with [gsudo](https://gerardog.github.io/gsudo/), a sudo replacement for Windows which works nicely with the msys2 shell. (The script needs sudo/gsudo in order to be able to gain the administrator rights required to write into the system directories containing your Purr Data installation.)
+
+The way this works is that you download the [shell script](https://github.com/agraef/purr-data/blob/testing/l2ork_addons/patch-nwjs.sh), make sure that it's executable, and run it, e.g., as follows:
+
+~~~shell
+./patch-nwjs.sh 0.67.1
+~~~
+
+If the nw.js version and your Purr Data installation can be found, this downloads the given nw.js version, unpacks it, fixes up the permissions so that it will work with Purr Data, and installs it in your Purr Data installation (at which point you may be prompted for your administrator password).
+
+This assumes that the script is in your current working directory, otherwise you'll have to adjust the path accordingly, or make sure that the location of the script is on bash's PATH. In any case, the script needs to be run in a directory that's writable, because that's where it downloads the nw.js package.
+
+You can also invoke the script without any arguments to have it revert to the default nw.js version (0.55.0 at the time of this writing):
+
+~~~shell
+./patch-nwjs.sh
+~~~
+
+You can also use the script to switch NW2 mode in your existing installation on and off, by running the script as `./patch-nwjs.sh -nw2` and `./patch-nwjs.sh -nw1`, respectively. Both the nw.js version argument and the `-nw1` or `-nw2` option can also be combined in order to perform both changes at once:
+
+~~~shell
+./patch-nwjs.sh 0.71.0 -nw2
+~~~
+
+Note that using the `-nw2` option isn't recommended for reasons explained in the previous subsection, but it will be required to make nw.js versions 0.68.0 and later work with Purr Data (keeping in mind the caveats from the previous subsection). Also, using `-nw1` isn't necessary with the latest Purr Data releases, as it is the default, but you can retroactively disable NW2 in an older installation (Purr Data 2.19.3 and earlier) by running the script as follows:
+
+~~~shell
+./patch-nwjs.sh -nw1
+~~~
 
 ### Building Debian Packages
 
-If you have the Debian package toolchain installed on your system, you can easily create your own source and binary deb packages in an automatic fashion by running something like `make debchange` and then `make deb` or `make debsrc` in the debuild directory in the sources. Details can be found in the comments at the beginning of debuild/Makefile. That's also the way we build our own Debian and Ubuntu packages on GitHub and the Open Build Service, so the build process is fully automatic and is continually being tested thoroughly. Note that you will have to do some initial setup work to get the Debian packaging tools up and running. If you're new to this, we recommend that you first read the [Debian](https://wiki.debian.org/Packaging) or [Ubuntu](https://canonical-ubuntu-packaging-guide.readthedocs-hosted.com/) packaging guide, depending on which system you use.
+If you have the Debian package toolchain installed on your system, you can easily create your own source and binary deb packages in an automatic fashion by running something like `make debchange` and then `make deb` or `make debsrc` in the debuild directory in the sources. Details can be found in the comments at the beginning of debuild/Makefile. That's also the way we build our own Debian and Ubuntu packages on GitHub and the Open Build Service, so the build process is fully automatic and is continually being tested. Note that you will have to do some initial setup work to get the Debian packaging tools up and running. If you're new to this, we recommend that you first read the [Debian](https://wiki.debian.org/Packaging) or [Ubuntu](https://canonical-ubuntu-packaging-guide.readthedocs-hosted.com/) packaging guide, depending on which system you use.
 
 ## Running Purr Data
 
