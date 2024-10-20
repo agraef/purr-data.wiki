@@ -6,15 +6,17 @@ The easiest way to get up and running is to use one of the available binary pack
 
 Mac and Windows packages are available from the Github [releases page](https://github.com/agraef/purr-data/releases). Most releases are packaged as zip files; the package name will indicate what operating system and cpu architecture they have been built for. "macos" indicates a macOS, "mingw" a Windows package, "x86_64" denotes an Intel 64 bit package. You'll have to unzip the package first, which will give you a disk image (.dmg file) for macOS, or an executable installer (.exe file) for Windows.
 
-- **macOS / OSX** (10.11 or later): Double-click the dmg file and install the application into your Applications folder as usual. All Mac packages are for 64 bit Intel Mac systems, we don't have any native packages for Apple Silicon Macs (yet). But the latest builds for x86_64 will run fine on M1/M2 Macs via Rosetta 2.
+- **macOS / OSX** (10.11 or later): Double-click the dmg file and install the application into your Applications folder as usual. All Mac packages are for 64 bit Intel Mac systems, we don't have any native packages for Apple Silicon Macs (yet). But the latest builds for x86_64 will run fine on Apple Silicon Macs via Rosetta 2.
 
 - **Windows** (Vista, 7, 8, 10+): Double-click the installer executable and run through the installation as usual. We only ship 64 bit (x86_64) packages with the latest releases, but older releases still offer 32 bit packages as well, which should work on legacy 32 bit Windows systems.
 
-Note that depending on your OS you may have to go through the necessary incantations to allow the OS to install and run an unsigned application. On **macOS** with Gatekeeper enabled, to run the application for the first time, choose "Open" on the application icon and then confirm that you in fact want to run the application. Likewise, on **Windows**, you may have to click on "More Information" and confirm that you want to install anyway.
+Note that depending on your OS you may have to go through the necessary incantations to allow the OS to install and run an unsigned application. On **macOS** with Gatekeeper enabled, to run the application for the first time, choose "Open" on the application icon and then confirm that you in fact want to run the application (this probably won't do on newer macOS versions; see the notes on Gatekeeper below). Likewise, on **Windows**, you may have to click on "More Information" and confirm that you want to install anyway.
 
-### Notes on Gatekeeper
+### Notes on Gatekeeper / macOS
 
-On macOS, Gatekeeper can be a major nuisance trying to get an unsigned application to work, so here are some known workarounds that may help if the app refuses to launch, or you can't get access to the microphone.
+Our application isn't notarized by Apple because this requires a paid Apple Developers membership which we don't have. Thus you will have to jump through some hoops to make the application run on your system. On older macOS versions, it used to be enough to choose "Open" on the application icon and confirm to get the application to run, but unfortunately this won't suffice on newer macOS versions anymore.
+
+But there are some simple workarounds that should help if the app refuses to launch, or you can't get access to the microphone. Note that these workarounds may change over time, so please search the web for up-to-date information on Gatekeeper if the instructions below don't work for you.
 
 First, if `xattr /Applications/Purr-Data.app` reveals that Purr Data has the `com.apple.quarantine` flag set, then you can remove that flag with the following command (this needs to be run with sudo):
 
@@ -22,7 +24,9 @@ First, if `xattr /Applications/Purr-Data.app` reveals that Purr Data has the `co
 sudo xattr -r -d com.apple.quarantine /Applications/Purr-Data.app
 ~~~
 
-Afterwards, the app should launch without any further ado, but you may still have trouble accessing the microphone input. Normally, the system should prompt you to give access to the microphone when the app is first launched, but if that doesn't happen, and Purr Data refuses to show up in the System Settings / Privacy & Security / Microphone settings, then you may have to self-sign the application as follows:
+Afterwards, the app should launch without any further ado.
+
+Our latest packages are all self-signed, but with older packages you may still have trouble accessing the microphone input. Normally, the system should prompt you to give access to the microphone when the app is first launched, but if that doesn't happen, and Purr Data refuses to show up in the System Settings / Privacy & Security / Microphone settings, then you may have to self-sign the application as follows:
 
 ~~~shell
 codesign --force --deep -s - /Applications/Purr-Data.app
