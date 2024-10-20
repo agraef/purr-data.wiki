@@ -6,11 +6,13 @@ The easiest way to get up and running is to use one of the available binary pack
 
 Mac and Windows packages are available from the Github [releases page](https://github.com/agraef/purr-data/releases). Most releases are packaged as zip files; the package name will indicate what operating system and cpu architecture they have been built for. "macos" indicates a macOS, "mingw" a Windows package, "x86_64" denotes an Intel 64 bit package. You'll have to unzip the package first, which will give you a disk image (.dmg file) for macOS, or an executable installer (.exe file) for Windows.
 
-- **macOS / OSX** (10.11 or later): Double-click the dmg file and install the application into your Applications folder as usual. All Mac packages are for 64 bit Intel Mac systems, we don't have any native packages for Apple Silicon Macs (yet). But the latest builds for x86_64 will run fine on Apple Silicon Macs via Rosetta 2.
+- **macOS / OSX** (10.11 or later): Double-click the dmg file and install the application into your Applications folder as usual. All Mac packages are for 64 bit Intel Mac systems, we don't have any native packages for Apple Silicon Macs (yet). But the latest builds for x86_64 will run fine on Apple Silicon Macs via Rosetta 2. (If you don't have Rosetta installed when launching Purr Data for the first time, the OS will prompt you to do so.)
 
 - **Windows** (Vista, 7, 8, 10+): Double-click the installer executable and run through the installation as usual. We only ship 64 bit (x86_64) packages with the latest releases, but older releases still offer 32 bit packages as well, which should work on legacy 32 bit Windows systems.
 
 Note that depending on your OS you may have to go through the necessary incantations to allow the OS to install and run an unsigned application. On **Windows**, you may have to click on "More Information" and confirm that you want to install anyway. For **macOS** with Gatekeeper, please check the corresponding notes below.
+
+Also, first launch of the program takes some time, since Purr Data needs to create the help and auto-completion indices, so give it some time. Subsequent launches will then be much quicker.
 
 ### Notes on Gatekeeper / macOS
 
