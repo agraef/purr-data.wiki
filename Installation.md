@@ -10,13 +10,13 @@ Mac and Windows packages are available from the Github [releases page](https://g
 
 - **Windows** (Vista, 7, 8, 10+): Double-click the installer executable and run through the installation as usual. We only ship 64 bit (x86_64) packages with the latest releases, but older releases still offer 32 bit packages as well, which should work on legacy 32 bit Windows systems.
 
-Note that depending on your OS you may have to go through the necessary incantations to allow the OS to install and run an unsigned application. On **macOS** with Gatekeeper enabled, to run the application for the first time, choose "Open" on the application icon and then confirm that you in fact want to run the application (this probably won't do on newer macOS versions; see the notes on Gatekeeper below). Likewise, on **Windows**, you may have to click on "More Information" and confirm that you want to install anyway.
+Note that depending on your OS you may have to go through the necessary incantations to allow the OS to install and run an unsigned application. On **Windows**, you may have to click on "More Information" and confirm that you want to install anyway. For **macOS** with Gatekeeper, please check the corresponding notes below.
 
 ### Notes on Gatekeeper / macOS
 
-Our application isn't notarized by Apple because this requires a paid Apple Developers membership which we don't have. Thus you will have to jump through some hoops to make the application run on your system. On older macOS versions, it used to be enough to choose "Open" on the application icon and confirm to get the application to run, but unfortunately this won't suffice on newer macOS versions anymore.
+Our application isn't notarized by Apple because this requires a paid Apple Developers membership which we don't have. Thus you will have to jump through some hoops to make our pre-built package run on your system. On older macOS versions, it used to be enough to choose "Open" on the application icon and confirm to get the application to run, but this won't suffice on newer macOS versions anymore.
 
-But there are some simple workarounds that should help if the app refuses to launch, or you can't get access to the microphone. Note that these workarounds may change over time, so please search the web for up-to-date information on Gatekeeper if the instructions below don't work for you.
+Fortunately, there are some simple workarounds that should help if the app refuses to launch, or you can't get access to the microphone. Note that these workarounds may change over time, so please search the web for up-to-date information on Gatekeeper if the instructions below don't work for you.
 
 First, if `xattr /Applications/Purr-Data.app` reveals that Purr Data has the `com.apple.quarantine` flag set, then you can remove that flag with the following command (this needs to be run with sudo):
 
@@ -50,7 +50,7 @@ These will be for you if you like to test out things early to help with developm
 
 **NOTE:** Purr Data is a complicated package with many parts and many dependencies. Depending on the operating system that you use, getting all the dependencies installed can be a laborious process, and the compilation itself can take quite a while, even on modern hardware. That said, compiling Purr Data is a lot less scary than it used to be.
 
-**NOTE:** If you're building on an Apple Silicon Mac, make sure that you have your build environment set up so that it compiles for Intel x86_64 (e.g., `arch -x86_64 make`). The native M1/M2 port of Purr Data doesn't work at present.
+**NOTE:** If you're building on an Apple Silicon Mac (M1, M2, etc.), make sure that you have your build environment set up so that it compiles for Intel x86_64 (e.g., `arch -x86_64 make`). The native Apple Silicon port of Purr Data doesn't work at present.
 
 To build Purr Data from source, you'll have to clone the [git repository](https://github.com/agraef/purr-data) as follows:
 
